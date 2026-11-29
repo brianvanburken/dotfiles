@@ -16,7 +16,6 @@
       NSScrollAnimationEnabled = false;
       NSWindowResizeTime = 0.001;
       "com.apple.springing.delay" = 0.2;
-      "com.apple.springing.enabled" = true;
     };
 
     dock = {
@@ -36,10 +35,7 @@
     };
 
     loginwindow = {
-      RestartDisabled = false;
       SHOWFULLNAME = false;
-      ShutDownDisabled = false;
-      SleepDisabled = false;
     };
 
     screencapture.location = "${config.users.users.${config.system.primaryUser}.home}/Downloads";
@@ -73,11 +69,6 @@
         springboard-show-duration = 0.0;
       };
       "com.apple.finder".DisableAllAnimations = true;
-      "com.apple.screensaver" = {
-        askForPassword = 1;
-        askForPasswordDelay = 0;
-        idleTime = 300;
-      };
     };
   };
 

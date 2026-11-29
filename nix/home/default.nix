@@ -28,6 +28,7 @@ in
   home.stateVersion = "26.05";
 
   targets.darwin.copyApps.enable = false;
+  targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 300;
 
   xdg.enable = true;
   xdg.configFile = lib.mapAttrs (
