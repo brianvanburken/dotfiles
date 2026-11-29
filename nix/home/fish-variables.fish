@@ -56,6 +56,9 @@ set -Ux GRADLE_USER_HOME "$XDG_DATA_HOME/gradle"
 # Shared agent skills, linked by terminal-browser
 set -Ux AGENT_SKILLS_HOME "$XDG_CONFIG_HOME/agents/skills"
 
+# GitHub Copilot (language server and CLI)
+set -Ux COPILOT_HOME "$XDG_CONFIG_HOME/copilot"
+
 # Gitleaks
 set -Ux GITLEAKS_CONFIG "$XDG_CONFIG_HOME/gitleaks/config.toml"
 
