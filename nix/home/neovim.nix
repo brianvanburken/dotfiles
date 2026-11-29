@@ -20,9 +20,15 @@ let
     yaml-language-server
   ];
 
-  # Suffixed so tools from a project's PATH (node_modules, flakes) win
-  neovim = pkgs.wrapNeovim pkgs.neovim-unwrapped {
-    extraMakeWrapperArgs = "--suffix PATH : ${lib.makeBinPath languageServers}";
+  # Suffixed so tools from a project's PATH (node_modules, flakes) win.
+  # Binary wrapper instead of wrapNeovim's bash script saves ~10ms per launch.
+  neovim = pkgs.symlinkJoin {
+    name = "neovim-${pkgs.neovim-unwrapped.version}";
+    paths = [ pkgs.neovim-unwrapped ];
+    nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/nvim --suffix PATH : ${lib.makeBinPath languageServers}
+    '';
   };
 
   # From unstable so grammars stay close to upstream; queries ship with them
