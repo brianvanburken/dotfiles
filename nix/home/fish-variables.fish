@@ -2,6 +2,7 @@
 # Usage: fish fish-variables.fish <home directory>
 # EDITOR, VISUAL, XDG_CONFIG_DIRS, XDG_DATA_DIRS
 # and, on brainbook, CLAUDE_CONFIG_DIR come from nix-darwin instead.
+# Homebrew's PATH and HOMEBREW_* settings live in nix/machines/darwin-shared/homebrew.nix.
 set -l home $argv[1]
 
 # Block ads and other analytics
@@ -13,11 +14,6 @@ set -Ux GH_TELEMETRY false # Github CLI
 # Locale
 set -Ux LANG en_US.UTF-8
 set -Ux LC_CTYPE en_US.UTF-8
-
-# Homebrew
-# HOMEBREW_NO_* settings live in /etc/homebrew/brew.env (darwin-shared/homebrew.nix)
-set -Ux HOMEBREW_PREFIX /opt/homebrew
-set -Ux HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 
 # https://0x46.net/thoughts/2019/02/01/dotfile-madness/
 set -Ux XDG_CONFIG_HOME "$home/.config"
@@ -58,9 +54,6 @@ set -Ux COPILOT_HOME "$XDG_CONFIG_HOME/copilot"
 
 # Gitleaks
 set -Ux GITLEAKS_CONFIG "$XDG_CONFIG_HOME/gitleaks/config.toml"
-
-# fish_add_path skips directories that don't exist at build time
-set -U fish_user_paths "$HOMEBREW_PREFIX/sbin" "$HOMEBREW_PREFIX/bin"
 
 # Fish
 set -U fish_greeting

@@ -19,7 +19,7 @@
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
     };
-    # fish-variables.fish already sets the Homebrew paths, `brew shellenv` would slow startup
+    # PATH comes from environment.systemPath below, `brew shellenv` would slow startup
     enableFishIntegration = false;
   };
 
@@ -48,6 +48,11 @@
       "wordcraft"
     ];
   };
+
+  environment.systemPath = [
+    "${config.homebrew.prefix}/bin"
+    "${config.homebrew.prefix}/sbin"
+  ];
 
   # Read by every brew run, so these also apply during activation, which runs under sudo
   # without the shell's variables. Without XDG_CONFIG_HOME, brew falls back to ~/.homebrew.
