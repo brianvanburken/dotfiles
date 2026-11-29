@@ -255,9 +255,6 @@ if [[ "$current_shell" != "$fish_command" ]]; then
 fi
 ok "Fish is now the default"
 
-action "Creating local fish file"
-touch "${XDG_CONFIG_HOME}/fish/conf.d/config.local.fish"
-
 action "Registering the SSH key with GitHub"
 readonly github_key_scopes="admin:public_key,admin:ssh_signing_key"
 if ! gh auth status --hostname github.com &> /dev/null; then

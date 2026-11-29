@@ -1,6 +1,1 @@
 *.local
-
-# Fish compiled files
-config.local.fish
-config/fish/completions/
-config/fish/fish_variables
