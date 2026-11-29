@@ -15,10 +15,7 @@ set -Ux LANG en_US.UTF-8
 set -Ux LC_CTYPE en_US.UTF-8
 
 # Homebrew
-set -Ux HOMEBREW_NO_ANALYTICS 1
-set -Ux HOMEBREW_NO_AUTO_UPDATE 1
-set -Ux HOMEBREW_NO_EMOJI 1
-set -Ux HOMEBREW_NO_ENV_HINTS 1
+# HOMEBREW_NO_* settings live in /etc/homebrew/brew.env (darwin-shared/homebrew.nix)
 set -Ux HOMEBREW_PREFIX /opt/homebrew
 set -Ux HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 
