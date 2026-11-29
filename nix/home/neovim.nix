@@ -14,9 +14,8 @@ let
     oxfmt
     oxlint
     taplo
-    unstable.copilot-language-server
-    # 26.05 ships TypeScript 5, which has no `tsc --lsp`
-    unstable.typescript
+    copilot-language-server
+    typescript
     vscode-langservers-extracted
     yaml-language-server
   ];
