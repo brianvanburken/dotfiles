@@ -1,9 +1,8 @@
 # Startup optimisation: shadows fish's built-in fish_config.
 #
 # Fish's embedded config.fish runs `fish_config theme choose default --no-override`
-# for every interactive shell, with no setting to disable it (~2.8 ms of ~11.6 ms
-# startup, measured on fish 4.9.3). That call only fills in color variables that
-# are still unset, and the universal variables written by
+# for every interactive shell, with no setting to disable it. That call only
+# fills in color variables that are still unset, and the universal variables written by
 # `fish_config theme save ayu` (see nix/home/fish-variables.fish) already cover all
 # of them, so it is skipped here.
 #
