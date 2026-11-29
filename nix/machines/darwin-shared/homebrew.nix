@@ -37,14 +37,15 @@
       "firefox"
       "flux-app"
       "ghostty"
+      "gridcraft"
       "iina"
       "keka"
-      "libreoffice"
       "obsidian"
       "spotify"
       "steermouse"
       "terminal-browser"
       "tinycast"
+      "wordcraft"
     ];
   };
 
