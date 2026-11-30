@@ -6,14 +6,6 @@ function fish_prompt
     set_color --bold
     echo -n (path basename $PWD)
 
-    set -l environment_markers
-    set -q DIRENV_DIR; and set -a environment_markers n
-
-    if set -q environment_markers[1]
-        set_color normal
-        echo -n '('(string join '' $environment_markers)')'
-    end
-
     if test $last_status -ne 0
         set_color --bold red
     else
