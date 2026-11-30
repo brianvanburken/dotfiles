@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  pkgs,
   user,
   ...
 }:
@@ -12,8 +11,6 @@
   system.stateVersion = 7;
 
   networking.computerName = "BrainBook";
-
-  environment.systemPackages = [ pkgs.exercism ];
 
   home-manager.users.${user.name}.imports = [ ../home/claude.nix ];
   # Home Manager does not manage fish, so its session variables never load
