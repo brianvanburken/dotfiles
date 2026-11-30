@@ -1,7 +1,20 @@
 local lsp_path = vim.fs.joinpath(vim.fn.stdpath("config"), "lsp")
-local lsps = {}
-for fname, _ in vim.fs.dir(lsp_path) do
-    lsps[#lsps + 1] = fname:match("^([^/]+)%.lua$")
+
+-- Servers come from the project environment (direnv), so only enable those installed.
+local function is_installed(name)
+    local cmd = vim.lsp.config[name].cmd
+    return type(cmd) == "table" and vim.fn.executable(cmd[1]) == 1
+end
+
+local function installed_lsps()
+    local lsps = {}
+    for fname, _ in vim.fs.dir(lsp_path) do
+        local name = fname:match("^([^/]+)%.lua$")
+        if name and is_installed(name) then
+            lsps[#lsps + 1] = name
+        end
+    end
+    return lsps
 end
 
 vim.api.nvim_create_autocmd("CursorHold", {
@@ -24,7 +37,7 @@ vim.api.nvim_create_autocmd("FileType", {
                     source = "if_many",
                 },
             })
-            vim.lsp.enable(lsps)
+            vim.lsp.enable(installed_lsps())
         end)
     end,
 })

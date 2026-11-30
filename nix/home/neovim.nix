@@ -5,19 +5,9 @@
 }:
 
 let
-  # rust-analyzer is left out so the one from the project flake, which matches its toolchain, is used
+  # Only global servers; project servers come from each project's devShell via direnv
   languageServers = with pkgs; [
-    elmPackages.elm-language-server
-    fish-lsp
-    lua-language-server
-    markdown-oxide
-    oxfmt
-    oxlint
-    taplo
     copilot-language-server
-    typescript
-    vscode-langservers-extracted
-    yaml-language-server
   ];
 
   # Suffixed so tools from a project's PATH (node_modules, flakes) win.

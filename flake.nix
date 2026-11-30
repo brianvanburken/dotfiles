@@ -78,5 +78,15 @@
     {
       inherit darwinConfigurations checks;
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
+      devShells.aarch64-darwin.default =
+        let
+          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+        in
+        pkgs.mkShellNoCC {
+          packages = with pkgs; [
+            fish-lsp
+            lua-language-server
+          ];
+        };
     };
 }
