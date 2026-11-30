@@ -207,17 +207,18 @@ find "${HOME}/.ssh" -type f -exec chmod 600 {} +
 ok "Permissions for ssh directory are secure"
 
 readonly ssh_key="${HOME}/.ssh/id_ed25519"
+ssh_key_generated=0
 if [[ ! -f "$ssh_key" ]]; then
     action "Generating an SSH key for this machine"
     input "Choose a passphrase for the key, it is stored in the keychain"
     ssh-keygen -t ed25519 -C "$machine_hostname" -f "$ssh_key"
     /usr/bin/ssh-add --apple-use-keychain "$ssh_key" || warning "Could not add the key to the SSH agent"
+    ssh_key_generated=1
     ok "Generated ${ssh_key}"
 else
     ok "SSH key found."
 fi
-ssh_public_key="$(cut -d ' ' -f 1,2 "${ssh_key}.pub")"
-readonly ssh_public_key
+readonly ssh_key_generated
 
 if [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then
     action "Installing Nix"
@@ -255,7 +256,7 @@ if [[ "$current_shell" != "$fish_command" ]]; then
 fi
 ok "Fish is now the default"
 
-action "Registering the SSH key with GitHub"
+action "Logging in to GitHub"
 readonly github_key_scopes="admin:public_key,admin:ssh_signing_key"
 if ! gh auth status --hostname github.com &> /dev/null; then
     gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web --scopes "$github_key_scopes"
@@ -264,19 +265,26 @@ fi
 if ! gh api user/keys --silent &> /dev/null || ! gh api user/ssh_signing_keys --silent &> /dev/null; then
     gh auth refresh --hostname github.com --scopes "$github_key_scopes"
 fi
-for key_type in authentication signing; do
-    if [[ "$key_type" == "authentication" ]]; then
-        endpoint="user/keys"
-    else
-        endpoint="user/ssh_signing_keys"
-    fi
-    if gh api "$endpoint" --paginate --jq '.[].key' | grep -qxF "$ssh_public_key"; then
-        ok "SSH key is registered on GitHub for ${key_type}"
-    else
-        gh ssh-key add "${ssh_key}.pub" --title "$machine_hostname" --type "$key_type"
-        ok "Registered the SSH key on GitHub for ${key_type}"
-    fi
-done
+
+if (( ssh_key_generated )); then
+    action "Registering the SSH key with GitHub"
+    ssh_public_key="$(cut -d ' ' -f 1,2 "${ssh_key}.pub")"
+    for key_type in authentication signing; do
+        if [[ "$key_type" == "authentication" ]]; then
+            endpoint="user/keys"
+        else
+            endpoint="user/ssh_signing_keys"
+        fi
+        if gh api "$endpoint" --paginate --jq '.[].key' | grep -qxF "$ssh_public_key"; then
+            ok "SSH key is registered on GitHub for ${key_type}"
+        else
+            gh ssh-key add "${ssh_key}.pub" --title "$machine_hostname" --type "$key_type"
+            ok "Registered the SSH key on GitHub for ${key_type}"
+        fi
+    done
+else
+    notice "Skipping GitHub registration because the SSH key already existed"
+fi
 
 # Kept out of the repo. Lists every machine's signing key so their commits verify.
 action "Writing allowed signers from GitHub"
