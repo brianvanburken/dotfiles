@@ -1,18 +1,25 @@
 { config, lib, ... }:
 
 let
-  dotfiles = ../../config;
-  dotfilesCheckout = "${config.home.homeDirectory}/Developer/personal/dotfiles/config";
+  repository = ../..;
+  checkout = "${config.home.homeDirectory}/Developer/personal/dotfiles";
+  dotfiles = repository + "/config";
   directories = lib.filterAttrs (_: type: type == "directory") (builtins.readDir dotfiles);
   # These apps write to their own config, so they link to the checkout instead of the read-only store
   appWrittenDirectories = [ "tinycast" ];
+
+  # Links to the same path in the checkout, where apps can write, unlike the store
+  mkCheckoutSymlink =
+    path:
+    assert lib.assertMsg (builtins.pathExists path) "${toString path} is missing or not added to git";
+    config.lib.file.mkOutOfStoreSymlink "${checkout}/${lib.removePrefix "./" (lib.path.removePrefix repository path)}";
 
   linkFromStore = name: {
     source = dotfiles + "/${name}";
     recursive = true;
   };
   linkFromCheckout = name: {
-    source = config.lib.file.mkOutOfStoreSymlink "${dotfilesCheckout}/${name}";
+    source = mkCheckoutSymlink (dotfiles + "/${name}");
   };
 in
 {
@@ -26,6 +33,8 @@ in
   ];
 
   home.stateVersion = "26.05";
+
+  lib.dotfiles = { inherit mkCheckoutSymlink; };
 
   targets.darwin.copyApps.enable = false;
   targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 300;
