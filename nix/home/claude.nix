@@ -16,41 +16,12 @@
       yt-dlp = ./claude/skills/yt-dlp/SKILL.md;
       rust-skills = "${inputs.rust-skills}";
     };
-
-    # Read-only: changes made from inside Claude Code are lost on the next switch
-    settings = {
-      attribution = {
-        commit = "";
-        pr = "";
-      };
-      permissions.deny = [
-        "NotebookEdit"
-        "DesignSync"
-        "CronCreate"
-        "CronDelete"
-        "CronList"
-        "PushNotification"
-        "RemoteTrigger"
-        "Bash(git push *)"
-        "Bash(rm *)"
-        "Bash(rmdir *)"
-      ];
-      model = "opus";
-      disableClaudeAiConnectors = true;
-      disableBundledSkills = true;
-      disableRemoteControl = true;
-      disableWorkflows = true;
-      disableArtifact = true;
-      statusLine = {
-        type = "command";
-        command = "${./claude/statusline-command.sh}";
-      };
-      enabledPlugins."cc-plugin-plugin-authoring@builtin" = false;
-      outputStyle = "Concise";
-      spinnerTipsEnabled = false;
-      tui = "fullscreen";
-      theme = "auto";
-      preferredNotifChannel = "terminal_bell";
-    };
   };
+
+  home.file."${config.programs.claude-code.configDir}/statusline-command.sh".source =
+    ./claude/statusline-command.sh;
+
+  # Linked to the checkout so Claude Code can write its own settings
+  home.file."${config.programs.claude-code.configDir}/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Developer/personal/dotfiles/nix/home/claude/settings.json";
 }
