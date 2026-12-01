@@ -36,6 +36,10 @@ vim.api.nvim_create_autocmd("FileType", {
                     source = "if_many",
                 },
             })
+            vim.lsp.codelens.enable()
+            vim.lsp.inlay_hint.enable()
+            vim.lsp.on_type_formatting.enable()
+            vim.lsp.inline_completion.enable()
             vim.lsp.enable(installed_lsps())
         end)
     end,
@@ -53,25 +57,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return
         end
 
-        if client:supports_method "textDocument/codeLens" then
-            vim.lsp.codelens.enable(true, { bufnr = args.buf })
-        end
-
-        if client:supports_method "textDocument/inlayHint" then
-            vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-        end
-
-        if client:supports_method "textDocument/onTypeFormatting" then
-            vim.lsp.on_type_formatting.enable(true, { client_id = client.id })
-        end
-
         if client:supports_method("textDocument/completion") then
             vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
         end
 
         if client:supports_method("textDocument/inlineCompletion") then
-            vim.lsp.inline_completion.enable(true, { bufnr = args.buf })
-
             vim.keymap.set("i", "<D-y>", function()
                 if not vim.lsp.inline_completion.get() then
                     return "<D-y>"
@@ -86,7 +76,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 vim.lsp.inline_completion.select({ count = -1 })
             end, { buffer = args.buf, desc = "Previous inline completion" })
         end
-
 
         -- Auto-format ("lint") on save.
         -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
