@@ -1,6 +1,21 @@
-{ config, ... }:
-
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  primaryUser = lib.escapeShellArg config.system.primaryUser;
+  # Same as nix-darwin's user defaults: the user's GUI session, which LaunchServices and hotkeys need
+  asPrimaryUser = ''launchctl asuser "$(id -u -- ${primaryUser})" sudo --user=${primaryUser} --'';
+in
+{
+  system.keyboard = {
+    enableKeyMapping = true;
+    remapCapsLockToControl = true;
+  };
+
   system.defaults = {
     NSGlobalDomain = {
       AppleFontSmoothing = 1;
@@ -43,6 +58,7 @@
     WindowManager = {
       EnableTiledWindowMargins = false;
       GloballyEnabled = false;
+      StandardHideWidgets = true;
     };
 
     CustomSystemPreferences."com.apple.loginwindow".RetriesUntilHint = 0;
@@ -55,6 +71,8 @@
         NSToolbarFullScreenAnimationDuration = 0.0;
         QLPanelAnimationDuration = 0.0;
       };
+      # Reads and writes ~/.config/tinycast/settings.json
+      "com.abueammar.tinycast".settingsFileEnabled = true;
       "com.apple.AIWritingTools".enabled = false;
       "com.apple.Passwords".isFirstLaunch = false;
       "com.apple.TextEdit" = {
@@ -75,6 +93,17 @@
   system.activationScripts.postActivation.text = ''
     pmset -b displaysleep 5
     pmset -c displaysleep 10
+
+    # Frees Cmd-Space for Tinycast from the next login. Merged into the dict, so other shortcuts keep their settings.
+    for spotlight_hotkey in 64 65; do
+      ${asPrimaryUser} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys \
+        -dict-add "$spotlight_hotkey" '<dict><key>enabled</key><false/></dict>'
+    done
+
+    # macOS asks to confirm, unless Firefox already is the default. Right after Homebrew
+    # installs Firefox, macOS may not know it yet; the next switch then sets it.
+    echo >&2 "setting the default browser..."
+    ${asPrimaryUser} ${lib.getExe pkgs.defaultbrowser} firefox || true
   '';
 
   security.pam.services.sudo_local.touchIdAuth = true;
