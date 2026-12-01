@@ -45,6 +45,15 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- Apply first autocomplete item if omnifunc is open, else indent as normal
+vim.keymap.set("i", "<Tab>", function()
+    if vim.fn.pumvisible() == 1 then
+        return vim.api.nvim_replace_termcodes("<C-n><C-y>", true, true, true)
+    else
+        return vim.api.nvim_replace_termcodes("<Tab>", true, true, true)
+    end
+end, { expr = true, silent = true })
+
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
     callback = function(args)
@@ -94,14 +103,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, noremap = true, silent = true })
-
-        -- Apply first autocomplete item if omnifunc is open, else indent as normal
-        vim.keymap.set("i", "<Tab>", function()
-            if vim.fn.pumvisible() == 1 then
-                return vim.api.nvim_replace_termcodes("<C-n><C-y>", true, true, true)
-            else
-                return vim.api.nvim_replace_termcodes("<Tab>", true, true, true)
-            end
-        end, { expr = true, silent = true })
     end,
 })
