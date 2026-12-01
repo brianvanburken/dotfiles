@@ -133,24 +133,3 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.api.nvim_create_user_command("LspLog", function()
     vim.cmd(string.format("tabnew %s", vim.lsp.log.get_filename()))
 end, { desc = "Opens the Nvim LSP client log." })
-
-
--- https://github.com/neovim/nvim-lspconfig/blob/8adb3b5938f6074a1bcc36d3c3916f497d2e8ec4/plugin/lspconfig.lua#L112
-vim.api.nvim_create_user_command("LspRestart", function()
-    local clients = vim.lsp.get_clients()
-    local restarted = {}
-
-    for _, active_client in pairs(clients) do
-        if active_client.name and active_client.name ~= "copilot" then
-            restarted[active_client.name] = active_client.config
-            active_client.stop(true)
-        end
-    end
-
-    vim.defer_fn(function()
-        for _, config in pairs(restarted) do
-            vim.lsp.start(config)
-        end
-        vim.notify("Restarted " .. vim.tbl_count(restarted) .. " LSP clients", vim.log.levels.INFO)
-    end, 500)
-end, { desc = "Restart the given client(s)" })
