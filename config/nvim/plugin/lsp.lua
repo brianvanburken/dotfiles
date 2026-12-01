@@ -54,6 +54,31 @@ vim.keymap.set("i", "<Tab>", function()
     end
 end, { expr = true, silent = true })
 
+-- Servers supporting "textDocument/willSaveWaitUntil" already format on save
+-- through Neovim, so skip those.
+local function save_formatter(bufnr)
+    local formatters = vim.tbl_filter(function(client)
+        return not client:supports_method("textDocument/willSaveWaitUntil")
+    end, vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" }))
+
+    for _, client in ipairs(formatters) do
+        if client.name == "oxfmt" then
+            return client
+        end
+    end
+    return formatters[1]
+end
+
+vim.api.nvim_create_autocmd("BufWritePre", {
+    group = vim.api.nvim_create_augroup("UserLspFormat", { clear = true }),
+    callback = function(args)
+        local formatter = save_formatter(args.buf)
+        if formatter then
+            vim.lsp.buf.format({ bufnr = args.buf, id = formatter.id, timeout_ms = 1000 })
+        end
+    end,
+})
+
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
     callback = function(args)
@@ -77,22 +102,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.keymap.set("i", "<D-k>", function()
                 vim.lsp.inline_completion.select({ count = -1 })
             end, { buffer = args.buf, desc = "Previous inline completion" })
-        end
-
-        -- Auto-format ("lint") on save.
-        -- Usually not needed if server supports "textDocument/willSaveWaitUntil".
-        if
-            not client:supports_method("textDocument/willSaveWaitUntil")
-            and client:supports_method("textDocument/formatting")
-            and not vim.b[args.buf].format_autocmd_set
-        then
-            vim.b[args.buf].format_autocmd_set = true
-            vim.api.nvim_create_autocmd("BufWritePre", {
-                buffer = args.buf,
-                callback = function()
-                    vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
-                end,
-            })
         end
 
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, noremap = true, silent = true })
