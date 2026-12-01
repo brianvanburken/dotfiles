@@ -7,6 +7,10 @@ function nix-chrome --description "Run Google Chrome from nixpkgs with a throwaw
         --no-first-run \
         --no-default-browser-check \
         --disable-search-engine-choice-screen \
+        --metrics-recording-only \
+        --disable-breakpad \
+        --disable-domain-reliability \
+        --disable-background-networking \
         $argv
 
     rm -rf $profile_directory
