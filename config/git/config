@@ -43,6 +43,7 @@
 [log]
 	# Use abbrev SHAs whenever possible/relevant instead of full 40 chars
 	abbrevCommit = true
+	showSignature = true
 
 [status]
 	branch = true
