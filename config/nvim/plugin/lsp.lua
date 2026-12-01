@@ -61,10 +61,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
         end
 
-        if client:supports_method "textDocument/documentColor" then
-            vim.lsp.document_color.enable(true, { bufnr = args.buf })
-        end
-
         if client:supports_method "textDocument/onTypeFormatting" then
             vim.lsp.on_type_formatting.enable(true, { client_id = client.id })
         end
