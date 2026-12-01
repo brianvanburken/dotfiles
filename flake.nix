@@ -48,7 +48,7 @@
     }@inputs:
     let
       inherit (nixpkgs) lib;
-      user.name = "brianvanburken";
+      user.name = "brian.vanburken";
 
       # Each .nix file in nix/machines is one Mac, named after its LocalHostName
       machineFiles = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
