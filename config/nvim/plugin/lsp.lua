@@ -104,14 +104,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             })
         end
 
-        local bufopts = { buffer = args.buf, noremap = true, silent = true }
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, bufopts)
-        vim.keymap.set("n", "gl", vim.diagnostic.open_float, vim.tbl_extend("force", bufopts, {
-            desc = "Show line diagnostics",
-        }))
-        vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {
-            desc = "Code Action",
-        })
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, noremap = true, silent = true })
 
         -- Apply first autocomplete item if omnifunc is open, else indent as normal
         vim.keymap.set("i", "<Tab>", function()
