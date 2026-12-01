@@ -31,7 +31,6 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function()
         vim.schedule(function()
             vim.diagnostic.config({
-                virtual_text = false,
                 float = {
                     border = "rounded",
                     source = "if_many",
