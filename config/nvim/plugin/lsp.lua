@@ -54,19 +54,19 @@ vim.keymap.set("i", "<Tab>", function()
     end
 end, { expr = true, silent = true })
 
+-- Only oxfmt formats its file types, even when it is not installed.
 -- Servers supporting "textDocument/willSaveWaitUntil" already format on save
 -- through Neovim, so skip those.
 local function save_formatter(bufnr)
-    local formatters = vim.tbl_filter(function(client)
+    local is_oxfmt_filetype = vim.tbl_contains(vim.lsp.config.oxfmt.filetypes, vim.bo[bufnr].filetype)
+    local formatters = vim.lsp.get_clients({
+        bufnr = bufnr,
+        name = is_oxfmt_filetype and "oxfmt" or nil,
+        method = "textDocument/formatting",
+    })
+    return vim.iter(formatters):find(function(client)
         return not client:supports_method("textDocument/willSaveWaitUntil")
-    end, vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" }))
-
-    for _, client in ipairs(formatters) do
-        if client.name == "oxfmt" then
-            return client
-        end
-    end
-    return formatters[1]
+    end)
 end
 
 vim.api.nvim_create_autocmd("BufWritePre", {
