@@ -12,4 +12,9 @@ return {
         "package.json",
         ".git",
     },
+    -- Leave formatting to oxfmt. tsc has no setting to turn it off.
+    on_init = function(client)
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+    end,
 }

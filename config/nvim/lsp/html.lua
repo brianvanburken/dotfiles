@@ -7,6 +7,7 @@ return {
             css = true,
             javascript = true
         },
-        provideFormatter = true
+        -- Leave formatting to oxfmt.
+        provideFormatter = false
     }
 }

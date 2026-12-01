@@ -3,4 +3,10 @@ return {
     filetypes = {
         "yaml",
     },
+    settings = {
+        yaml = {
+            -- Leave formatting to oxfmt.
+            format = { enable = false },
+        },
+    },
 }

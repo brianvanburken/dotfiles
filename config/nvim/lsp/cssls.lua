@@ -6,6 +6,7 @@ return {
         "less"
     },
     init_options = {
+        -- Leave formatting to oxfmt.
         provideFormatter = false,
     },
     settings = {

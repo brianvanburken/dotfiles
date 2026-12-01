@@ -4,4 +4,8 @@ return {
         "json",
         "jsonc",
     },
+    init_options = {
+        -- Leave formatting to oxfmt.
+        provideFormatter = false,
+    },
 }
