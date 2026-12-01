@@ -5,8 +5,10 @@ return {
         "scss",
         "less"
     },
-    settings = {
+    init_options = {
         provideFormatter = false,
+    },
+    settings = {
         css = {
             validate = true
         },

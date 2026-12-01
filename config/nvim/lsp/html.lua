@@ -1,7 +1,7 @@
 return {
     cmd = { "vscode-html-language-server", "--stdio" },
     filetypes = { "html" },
-    settings = {
+    init_options = {
         configurationSection = { "html", "css", "javascript" },
         embeddedLanguages = {
             css = true,
