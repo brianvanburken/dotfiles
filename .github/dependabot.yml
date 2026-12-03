@@ -4,6 +4,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # The taps get more commits per day than Dependabot reads, so a cooldown filters all of them.
+    # brew-src goes with them, as homebrew-core needs a Homebrew at least as new as itself.
+    cooldown:
+      exclude:
+        - "brew-src"
+        - "homebrew-core"
+        - "homebrew-cask"
     groups:
       nix-inputs:
         patterns:
