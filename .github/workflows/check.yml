@@ -3,6 +3,8 @@ name: Check
 # Builds every Mac so Dependabot's flake.lock bumps can't break a switch
 on:
   pull_request:
+  push:
+    branches: [main]
 
 jobs:
   flake-check:
