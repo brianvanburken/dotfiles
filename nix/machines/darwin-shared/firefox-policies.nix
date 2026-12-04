@@ -73,12 +73,7 @@ let
     "browser.bookmarks.defaultLocation" = "menu________";
     "browser.bookmarks.showMobileBookmarks" = false;
 
-    # Forms
-    "extensions.formautofill.addresses.enabled" = false;
-    "extensions.formautofill.creditCards.enabled" = false;
-
     # Network
-    "network.dns.disablePrefetch" = true;
     "network.prefetch-next" = false;
     "network.http.speculative-parallel-limit" = 0;
     "network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation" = true;
@@ -98,9 +93,6 @@ let
 
     # Privacy
     "privacy.globalprivacycontrol.enabled" = true;
-    "dom.security.https_only_mode" = true;
-    "network.trr.mode" = 3; # DNS over HTTPS only
-    "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
     "privacy.fingerprintingProtection" = true;
     "media.autoplay.default" = 5; # block audio and video
     "signon.firefoxRelay.feature" = "disabled";
@@ -125,6 +117,9 @@ in
   DisableFirefoxStudies = true;
   # Rollouts Mozilla pushes to change features remotely
   DisableRemoteImprovements = true;
+  DisableFeedbackCommands = true;
+  DisableProfileImport = true;
+  DisableSetDesktopBackground = true;
   IPProtectionAvailable = false; # Firefox's own VPN; ProtonVPN covers it
 
   # Every AI feature off, except on-device translation
@@ -137,7 +132,27 @@ in
   };
   VisualSearchEnabled = false;
 
-  EnableTrackingProtection.Category = "strict";
+  HttpsOnlyMode = "force_enabled";
+  DNSOverHTTPS = {
+    Enabled = true;
+    ProviderURL = "https://dns.quad9.net/dns-query"; # blocks known-malicious domains
+    Fallback = false;
+    Locked = true;
+  };
+  NetworkPrediction = false;
+
+  EnableTrackingProtection = {
+    Value = true;
+    Category = "strict";
+    Cryptomining = true;
+    EmailTracking = true;
+    Fingerprinting = true;
+    SuspectedFingerprinting = true;
+    # No exceptions that loosen blocking to keep sites working
+    BaselineExceptions = false;
+    ConvenienceExceptions = false;
+    Locked = true;
+  };
 
   # No onboarding, tips or recommendations from Mozilla
   UserMessaging = {
@@ -164,14 +179,23 @@ in
     Stories = false;
     SponsoredStories = false;
     Weather = false;
+    Widgets.Enabled = false;
     Locked = true;
   };
   FirefoxSuggest = {
+    WebSuggestions = false;
     SponsoredSuggestions = false;
     ImproveSuggest = false;
+    Locked = true;
   };
+  SearchSuggestEnabled = false;
+  OverrideFirstRunPage = "";
+  OverridePostUpdatePage = "";
   # Proton Pass handles logins
   PasswordManagerEnabled = false;
+  AutofillAddressEnabled = false;
+  AutofillCreditCardEnabled = false;
+  DisableFormHistory = true;
   DisableFirefoxAccounts = true;
 
   Permissions = {
@@ -187,6 +211,9 @@ in
     Downloads = true;
     FormData = true;
     History = true;
+    OfflineApps = true;
+    Sessions = true;
+    SiteSettings = true;
     Locked = true;
   };
 
@@ -196,9 +223,19 @@ in
       {
         Name = "Ecosia";
         URLTemplate = "https://www.ecosia.org/search?q={searchTerms}";
-        SuggestURLTemplate = "https://ac.ecosia.org/?q={searchTerms}";
       }
     ];
     Default = "Ecosia";
+    PreventInstalls = true;
+    Remove = [
+      "Bing"
+      "DuckDuckGo"
+      "Google"
+      "Perplexity"
+      "Reddit"
+      "Wikipedia (en)"
+      "YouTube"
+      "eBay"
+    ];
   };
 }
