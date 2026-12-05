@@ -23,7 +23,8 @@
     "command": "$CLAUDE_CONFIG_DIR/statusline-command.sh"
   },
   "enabledPlugins": {
-    "cc-plugin-plugin-authoring@builtin": false
+    "cc-plugin-plugin-authoring@builtin": false,
+    "lua-lsp@claude-plugins-official": true
   },
   "outputStyle": "Concise",
   "spinnerTipsEnabled": false,
