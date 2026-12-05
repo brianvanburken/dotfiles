@@ -7,6 +7,13 @@ vim.api.nvim_create_autocmd("FileType", {
 
         vim.cmd.packadd("nvim-treesitter")
         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        vim.treesitter.start(args.buf, lang)
+        -- Built-in ftplugins (help, lua, markdown, query) already start
+        -- treesitter, and starting again stacks a second highlighter on the
+        -- same parser without destroying the first:
+        -- https://github.com/neovim/neovim/blob/v0.12.4/runtime/ftplugin/lua.lua#L2
+        -- https://github.com/neovim/neovim/blob/v0.12.4/runtime/lua/vim/treesitter/highlighter.lua#L92
+        if not vim.treesitter.highlighter.active[args.buf] then
+            vim.treesitter.start(args.buf, lang)
+        end
     end,
 })
