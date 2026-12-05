@@ -11,7 +11,7 @@
     package = pkgs.unstable.claude-code;
     configDir = "${config.xdg.configHome}/claude";
     context = ./claude/CLAUDE.md;
-    plugins = [ inputs.mattpocock-skills ];
+    plugins.mattpocock-skills = inputs.mattpocock-skills;
     skills = {
       yt-dlp = ./claude/skills/yt-dlp/SKILL.md;
       rust-skills = "${inputs.rust-skills}";
