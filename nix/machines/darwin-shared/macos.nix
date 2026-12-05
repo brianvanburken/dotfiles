@@ -33,6 +33,8 @@ in
       "com.apple.springing.delay" = 0.2;
     };
 
+    ".GlobalPreferences"."com.apple.mouse.scaling" = 1.0;
+
     dock = {
       autohide = true;
       autohide-delay = 0.0;
@@ -68,6 +70,7 @@ in
         NSDocumentRevisionsWindowTransformAnimation = false;
         NSScrollViewRubberbanding = false;
         QLPanelAnimationDuration = 0.0;
+        "com.apple.scrollwheel.scaling" = 0.75;
       };
       # Reads and writes ~/.config/tinycast/settings.json
       "com.abueammar.tinycast".settingsFileEnabled = true;

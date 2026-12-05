@@ -42,7 +42,6 @@
       "keka"
       "obsidian"
       "spotify"
-      "steermouse"
       "terminal-browser"
       "tinycast"
       "wordcraft"
