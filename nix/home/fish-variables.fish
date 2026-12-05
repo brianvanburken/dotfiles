@@ -33,7 +33,6 @@ set -Ux NPM_CONFIG_FUND false
 set -Ux ELM_HOME "$XDG_CACHE_HOME/elm"
 
 set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
-set -U fish_user_paths "$CARGO_HOME/bin"
 
 set -Ux DOCKER_CONFIG "$XDG_CONFIG_HOME/docker"
 
