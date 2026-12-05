@@ -1,5 +1,4 @@
 vim.g.fff = {
-    lazy_sync = true,
     prompt = "",
     title = "Files",
     layout = {
