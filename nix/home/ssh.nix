@@ -11,10 +11,12 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    includes = lib.optionals pkgs.stdenv.isDarwin [ "${config.xdg.configHome}/colima/ssh_config" ];
+    includes = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+      "${config.xdg.configHome}/colima/ssh_config"
+    ];
     settings."*" = {
       AddKeysToAgent = "yes";
     }
-    // lib.optionalAttrs pkgs.stdenv.isDarwin { UseKeychain = "yes"; };
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin { UseKeychain = "yes"; };
   };
 }
