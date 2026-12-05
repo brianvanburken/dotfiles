@@ -38,8 +38,8 @@ vim.o.smartcase = true -- Case-sensitive only when the pattern has a capital
 vim.o.splitbelow = true
 vim.o.splitright = true
 vim.o.undofile = true -- Persist undo history across sessions
-vim.o.updatetime = 250                           -- Faster CursorHold for LSP hover/diagnostics (default: 4000)
-vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.o.updatetime = 250 -- Faster CursorHold for LSP hover/diagnostics (default: 4000)
+vim.o.completeopt = "menu,menuone,noselect"
 
 -- Handling of whitespace
 vim.o.expandtab = true

@@ -98,6 +98,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
             end, { buffer = args.buf, desc = "Previous inline completion" })
         end
 
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, noremap = true, silent = true })
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, silent = true })
     end,
 })

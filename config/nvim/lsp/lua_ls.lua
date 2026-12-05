@@ -1,10 +1,8 @@
 return {
     cmd = { "lua-language-server" },
     filetypes = { "lua" },
-    -- Sets the "root directory" to the parent directory of the file in the
-    -- current buffer that contains either a ".luarc.json" or a
-    -- ".luarc.jsonc" file. Files that share a root directory will reuse
-    -- the connection to the same LSP server.
+    -- Files under the same directory containing one of these markers share
+    -- one LSP server connection.
     root_markers = {
         '.luarc.json',
         '.luarc.jsonc',
@@ -28,11 +26,6 @@ return {
             -- Do not send telemetry data containing a randomized but unique identifier
             telemetry = {
                 enable = false,
-            },
-            diagnostics = {
-                globals = {
-                    "vim",
-                }
             },
         },
     },
