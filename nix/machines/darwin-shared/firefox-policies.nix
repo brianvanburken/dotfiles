@@ -59,6 +59,8 @@ let
     "browser.tabs.inTitlebar" = 1;
     "browser.toolbars.bookmarks.visibility" = "never";
     "browser.uiCustomization.state" = builtins.toJSON toolbarLayout;
+    # Firefox's own context menu, without the Writing Tools and Services macOS adds
+    "widget.macos.native-context-menus" = false;
 
     # Sidebar
     "sidebar.verticalTabs" = true;
