@@ -37,7 +37,6 @@ in
       autohide = true;
       autohide-delay = 0.0;
       autohide-time-modifier = 0.0;
-      expose-animation-duration = 0.0;
       orientation = "left";
       static-only = true;
     };
@@ -68,7 +67,6 @@ in
         NSBrowserColumnAnimationSpeedMultiplier = 0.0;
         NSDocumentRevisionsWindowTransformAnimation = false;
         NSScrollViewRubberbanding = false;
-        NSToolbarFullScreenAnimationDuration = 0.0;
         QLPanelAnimationDuration = 0.0;
       };
       # Reads and writes ~/.config/tinycast/settings.json
@@ -80,11 +78,6 @@ in
         RichText = 0;
       };
       "com.apple.TimeMachine".DoNotOfferNewDisksForBackup = true;
-      "com.apple.dock" = {
-        springboard-hide-duration = 0.0;
-        springboard-page-duration = 0.0;
-        springboard-show-duration = 0.0;
-      };
       "com.apple.finder".DisableAllAnimations = true;
     };
   };
