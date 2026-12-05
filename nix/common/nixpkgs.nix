@@ -8,7 +8,7 @@
       "copilot-language-server"
     ];
 
-  # For packages where the 26.05 release lags far behind, used as pkgs.unstable.<name>
+  # For packages where the 26.11 release lags far behind, used as pkgs.unstable.<name>
   nixpkgs.overlays = [
     (_final: prev: {
       unstable = import inputs.nixpkgs-unstable {
