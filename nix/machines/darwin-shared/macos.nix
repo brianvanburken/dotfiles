@@ -73,7 +73,6 @@ in
       };
       # Reads and writes ~/.config/tinycast/settings.json
       "com.abueammar.tinycast".settingsFileEnabled = true;
-      "com.apple.AIWritingTools".enabled = false;
       "com.apple.Passwords".isFirstLaunch = false;
       "com.apple.TextEdit" = {
         PlainTextEncoding = 4;
