@@ -14,12 +14,8 @@
     gh
     git
     gitleaks
-    hyperfine
     jq
     ripgrep
-    wget
-    xq-xml
-    yq-go
     yt-dlp
     zoxide
   ];
