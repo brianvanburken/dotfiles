@@ -4,18 +4,20 @@
 --cookies-from-browser firefox
 --embed-subs
 --embed-thumbnail
---extractor-args "youtube:player-client=default,-tv_simply;player_js_variant=tv"
+--extractor-args "youtube:player-client=default,-tv_simply;player_js_variant=tv;formats=dashy"
 --format "bv*+ba/b"
 --format-sort res:1440
-# Auto-translated subtitles often get HTTP 429; warn and keep the other tracks
 --ignore-errors
 --no-playlist
 --output "%(channel)s/%(title).100B [%(id).50B].%(ext)s"
 --path ~/Downloads/Videos/
---preset-alias sleep
 --restrict-filenames
---retries 3
+--retry-sleep exp=1:30
+--retry-sleep fragment:exp=1:30
+--sleep-requests 0.75
+--sleep-subtitles 5
 --sub-langs "en,en-orig,en-US,en-GB"
+--throttled-rate 100K
 --trim-filenames 200
 --write-auto-subs
 --write-subs
