@@ -30,12 +30,7 @@ vim.api.nvim_create_autocmd("FileType", {
     once = true,
     callback = function()
         vim.schedule(function()
-            vim.diagnostic.config({
-                float = {
-                    border = "rounded",
-                    source = "if_many",
-                },
-            })
+            vim.diagnostic.config({ float = { source = "if_many" } })
             vim.lsp.codelens.enable()
             vim.lsp.inlay_hint.enable()
             vim.lsp.on_type_formatting.enable()
