@@ -30,9 +30,6 @@
     onActivation.cleanup = "zap";
     # Listed so cleanup doesn't untap them
     taps = builtins.attrNames config.nix-homebrew.taps;
-    brews = [
-      "mole"
-    ];
     casks = [
       "firefox"
       "flux-app"
