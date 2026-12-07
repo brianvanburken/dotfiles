@@ -223,11 +223,12 @@ in
   SearchEngines = {
     Add = [
       {
-        Name = "Ecosia";
-        URLTemplate = "https://www.ecosia.org/search?q={searchTerms}";
+        Name = "Google Web";
+        # udm=14 is the Web results view, which has no AI Overview
+        URLTemplate = "https://www.google.com/search?q={searchTerms}&udm=14";
       }
     ];
-    Default = "Ecosia";
+    Default = "Google Web";
     PreventInstalls = true;
     Remove = [
       "Bing"
