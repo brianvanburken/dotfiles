@@ -34,8 +34,6 @@ set -Ux ELM_HOME "$XDG_CACHE_HOME/elm"
 
 set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
 
-set -Ux DOCKER_CONFIG "$XDG_CONFIG_HOME/docker"
-
 set -Ux GRADLE_USER_HOME "$XDG_DATA_HOME/gradle"
 
 # Linked by terminal-browser

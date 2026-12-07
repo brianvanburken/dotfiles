@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 
 {
   # The key itself is generated per machine by setup/install-macos.sh.
@@ -11,9 +6,6 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    includes = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-      "${config.xdg.configHome}/colima/ssh_config"
-    ];
     settings."*" = {
       AddKeysToAgent = "yes";
     }

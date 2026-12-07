@@ -7,7 +7,6 @@
     ./fish.nix
     ./homebrew.nix
     ./macos.nix
-    ./packages.nix
     ./ssh.nix
   ];
 
