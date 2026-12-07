@@ -21,43 +21,49 @@ let
     '';
   };
 
+  # Queries nest their inherited queries (javascript -> ecma, jsx) as dependencies
+  withDependencies =
+    plugin: [ plugin ] ++ lib.concatMap withDependencies (plugin.dependencies or [ ]);
+
   # From unstable so grammars stay close to upstream; queries ship with them
   treesitterGrammars = pkgs.symlinkJoin {
     name = "treesitter-grammars";
-    paths =
-      (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (
-        grammars: with grammars; [
-          bash
-          css
-          csv
-          diff
-          dtd
-          elixir
-          elm
-          fish
-          git_config
-          git_rebase
-          gitcommit
-          gitignore
-          graphql
-          haskell
-          html
-          htmldjango
-          ini
-          javascript
-          json
-          nix
-          python
-          ruby
-          rust
-          scss
-          toml
-          tsv
-          typescript
-          xml
-          yaml
-        ]
-      )).dependencies;
+    paths = lib.unique (
+      lib.concatMap withDependencies
+        (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (
+          grammars: with grammars; [
+            bash
+            css
+            csv
+            diff
+            dtd
+            elixir
+            elm
+            fish
+            git_config
+            git_rebase
+            gitcommit
+            gitignore
+            graphql
+            haskell
+            html
+            htmldjango
+            ini
+            javascript
+            json
+            nix
+            python
+            ruby
+            rust
+            scss
+            toml
+            tsv
+            typescript
+            xml
+            yaml
+          ]
+        )).dependencies
+    );
   };
 
   plugins = with pkgs.vimPlugins; {
