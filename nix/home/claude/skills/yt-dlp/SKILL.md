@@ -14,7 +14,9 @@ The user's yt-dlp config (`~/.config/yt-dlp/config`) sets the output path (`--pa
 2. While it runs, get the original language and id:
    `yt-dlp --skip-download --print "%(language)s %(id)s" "<url>"`
    - If the language is `en`, `nl` or a variant (`en-US`, `nl-BE`), do steps 3 and 4 but skip the translation in step 5.
-   - If it is `NA`, run `yt-dlp --list-subs "<url>"` and pick the non-English, non-Dutch track that is clearly the original (YouTube marks it `<lang>-orig`). If none, ask the user.
+   - Otherwise, run `yt-dlp --list-subs "<url>"`:
+     - If it lists `en-orig`, YouTube has an English dub. Download it with `yt-dlp --skip-download --write-auto-subs --sub-langs en-orig --convert-subs srt "<url>"`, then skip to step 6 and report the `.en-orig.srt` file.
+     - If the language is `NA`, pick the non-English, non-Dutch track that is clearly the original (YouTube marks it `<lang>-orig`). If none, ask the user.
 3. Download only that subtitle as SRT:
    `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "<lang>-orig,<lang>" --convert-subs srt "<url>"`
 4. Find it: `find <--path from the config> -name "*\[<id>\]*.srt"`. Prefer the manual `<lang>` file over `<lang>-orig`.
