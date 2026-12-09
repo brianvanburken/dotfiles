@@ -33,10 +33,12 @@ let
 in
 {
   imports = [
+    ./aube.nix
     ./direnv.nix
     ./fish.nix
     ./ghostty.nix
     ./git.nix
+    ./gitleaks.nix
     ./neovim.nix
     ./ripgrep.nix
     ./ssh.nix
