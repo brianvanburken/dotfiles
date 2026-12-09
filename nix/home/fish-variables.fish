@@ -23,7 +23,7 @@ set -Ux XDG_STATE_HOME "$home/.local/state"
 set -Ux LESSHISTFILE "$XDG_CACHE_HOME/less/history"
 set -Ux LESSKEY "$XDG_CONFIG_HOME/less/keys"
 
-set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
+set -Ux RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/ripgreprc"
 
 set -Ux BABEL_CACHE_PATH "$XDG_CACHE_HOME/babel.json"
 set -Ux NODE_REPL_HISTORY "$XDG_CACHE_HOME/node/repl_history"

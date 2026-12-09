@@ -38,6 +38,7 @@ in
     ./ghostty.nix
     ./git.nix
     ./neovim.nix
+    ./ripgrep.nix
     ./ssh.nix
   ];
 
