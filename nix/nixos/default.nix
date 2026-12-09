@@ -33,7 +33,7 @@
   environment.systemPackages = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
     with pkgs;
     [
-      # Reads config/shared/ghostty like on macOS
+      # Configured by nix/home/ghostty.nix, like on macOS
       ghostty
       gridcraft
       spotify
