@@ -17,5 +17,11 @@ let
   '';
 in
 {
-  xdg.configFile."fish/fish_variables".source = fishVariables;
+  xdg.configFile = {
+    fish = {
+      source = ./fish;
+      recursive = true;
+    };
+    "fish/fish_variables".source = fishVariables;
+  };
 }
