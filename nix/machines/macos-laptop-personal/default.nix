@@ -5,6 +5,4 @@
   ];
 
   system.stateVersion = 7;
-
-  networking.computerName = "BrainBook";
 }

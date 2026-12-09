@@ -65,10 +65,7 @@
           modules = [
             home-manager.darwinModules.home-manager
             ./nix/machines/${hostName}
-            {
-              networking.hostName = hostName;
-              system.defaults.smb.NetBIOSName = hostName;
-            }
+            { networking.hostName = hostName; }
           ];
         };
 
