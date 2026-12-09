@@ -94,19 +94,23 @@
 
       # `nix flake check` builds every Mac
       checks.aarch64-darwin = lib.mapAttrs (_: machine: machine.system) darwinConfigurations;
+
+      forEachSystem =
+        mkOutput:
+        lib.genAttrs [ "aarch64-darwin" "aarch64-linux" ] (
+          system: mkOutput nixpkgs.legacyPackages.${system}
+        );
     in
     {
       inherit darwinConfigurations nixosConfigurations checks;
-      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
-      devShells.aarch64-darwin.default =
-        let
-          pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-        in
-        pkgs.mkShellNoCC {
+      formatter = forEachSystem (pkgs: pkgs.nixfmt-tree);
+      devShells = forEachSystem (pkgs: {
+        default = pkgs.mkShellNoCC {
           packages = with pkgs; [
             fish-lsp
             lua-language-server
           ];
         };
+      });
     };
 }
