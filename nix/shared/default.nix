@@ -5,6 +5,7 @@
     ./firefox.nix
     ./fish.nix
     ./nixpkgs.nix
+    ./obsidian.nix
     ./packages.nix
   ];
 

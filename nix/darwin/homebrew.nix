@@ -37,7 +37,6 @@
       "gridcraft"
       "iina"
       "keka"
-      "obsidian"
       "spotify"
       "terminal-browser"
       "tinycast"

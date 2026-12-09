@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 {
-  imports = [ ../shared/claude.nix ];
+  imports = [ ../shared/personal.nix ];
 
   # Some apps only exist for x86_64-linux, so other platforms skip them
   environment.systemPackages = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (

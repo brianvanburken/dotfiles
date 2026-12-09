@@ -36,7 +36,6 @@
       # Reads config/shared/ghostty like on macOS
       ghostty
       gridcraft
-      obsidian
       spotify
       wordcraft
     ]

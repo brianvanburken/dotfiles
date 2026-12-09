@@ -1,12 +1,7 @@
 { inputs, ... }:
 
 {
-  imports = [ ../shared/claude.nix ];
-
-  firefox.extraExtensionInstallUrls = {
-    "{d0210f13-a970-4f1e-8322-0f76ec80adde}" =
-      "https://addons.mozilla.org/firefox/downloads/latest/instapaper-official/latest.xpi";
-  };
+  imports = [ ../shared/personal.nix ];
 
   nix-homebrew.taps."s-sigdel/homebrew-tap" = inputs.homebrew-s-sigdel-tap;
 

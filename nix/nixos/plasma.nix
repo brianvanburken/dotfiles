@@ -19,4 +19,7 @@
   ];
   # Kontact, Merkuro, KMail and Akonadi; Proton Mail handles mail
   programs.kde-pim.enable = false;
+
+  # Media controls and notifications; Plasma installs its native messaging host
+  firefox.extraExtensions."plasma-browser-integration@kde.org" = "plasma-integration";
 }

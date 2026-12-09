@@ -2,23 +2,20 @@
 {
   lib,
   homeDirectory,
-  extraExtensionInstallUrls,
+  extraExtensions,
 }:
 
 let
-  fromAddonsMozillaOrg =
-    slug: "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-  extensionInstallUrls = {
-    "uBlock0@raymondhill.net" = fromAddonsMozillaOrg "ublock-origin";
-    "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = fromAddonsMozillaOrg "vimium-ff";
-    "78272b6fa58f4a1abaac99321d503a20@proton.me" = fromAddonsMozillaOrg "proton-pass";
-    "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = fromAddonsMozillaOrg "auto-tab-discard";
-    "nl-NL@dictionaries.addons.mozilla.org" = fromAddonsMozillaOrg "woordenboek-nederlands";
+  # Extension ID to its slug on addons.mozilla.org
+  extensions = {
+    "uBlock0@raymondhill.net" = "ublock-origin";
+    "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
+    "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = "auto-tab-discard";
   }
-  // extraExtensionInstallUrls;
-  forceInstall = install_url: {
+  // extraExtensions;
+  forceInstallFromAddonsMozillaOrg = slug: {
     installation_mode = "force_installed";
-    inherit install_url;
+    install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
     # In the extensions panel, even when the extension asks for the toolbar
     default_area = "menupanel";
   };
@@ -109,7 +106,7 @@ let
   };
 in
 {
-  ExtensionSettings = lib.mapAttrs (_: forceInstall) extensionInstallUrls // {
+  ExtensionSettings = lib.mapAttrs (_: forceInstallFromAddonsMozillaOrg) extensions // {
     # Extensions installed by hand; managed ones need it in their own entry
     "*".default_area = "menupanel";
   };
