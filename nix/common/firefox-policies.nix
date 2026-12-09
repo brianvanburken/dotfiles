@@ -1,4 +1,4 @@
-# Firefox enterprise policies as plain data, applied by ./firefox.nix
+# Firefox enterprise policies as plain data, applied by the macOS and NixOS Firefox modules
 {
   lib,
   homeDirectory,

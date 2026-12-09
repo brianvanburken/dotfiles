@@ -1,4 +1,10 @@
-{ pkgs, user, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   imports = [
@@ -33,6 +39,28 @@
     wayland.enable = true;
   };
   services.desktopManager.plasma6.enable = true;
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    elisa
+    kate
+    khelpcenter
+    konsole
+    krdp
+    okular
+    plasma-keyboard
+    qrca
+  ];
+
+  # Replaces Konsole, and reads config/ghostty like on macOS
+  environment.systemPackages = [ pkgs.ghostty ];
+
+  programs.firefox = {
+    enable = true;
+    policies = import ../../common/firefox-policies.nix {
+      inherit lib;
+      homeDirectory = config.users.users.${user.name}.home;
+      extraExtensionInstallUrls = { };
+    };
+  };
 
   users.users.${user.name} = {
     isNormalUser = true;
