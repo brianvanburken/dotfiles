@@ -8,10 +8,8 @@
     currentHostDefaults."com.apple.screensaver".idleTime = 300;
   };
 
-  xdg.configFile = config.lib.dotfiles.linkConfigDirectories {
-    configDirectory = ../../../config/darwin;
-    appWrittenDirectories = [ "tinycast" ];
-  };
+  # Tinycast writes its own settings
+  xdg.configFile.tinycast.source = config.lib.dotfiles.mkCheckoutSymlink ./tinycast;
 
   programs.git.settings.credential.helper = "osxkeychain";
   programs.ssh.settings."*".UseKeychain = "yes";
