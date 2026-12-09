@@ -22,6 +22,12 @@
     # Keeps activation from creating ~/.nix-profile and ~/.nix-defexpr, as on macOS
     use-xdg-base-directories = true;
   };
+  # Each old generation keeps a full copy of Plasma on disk
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
 
   # Git signs with the agent's first key
   programs.ssh.startAgent = true;
