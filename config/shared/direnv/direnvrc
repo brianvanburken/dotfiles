@@ -1,3 +1,0 @@
-NIX_DIRENV_SKIP_VERSION_CHECK=1
-log_status() { :; }
-_nix_direnv_warning() { log_error "nix-direnv: $*"; }
