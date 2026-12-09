@@ -8,7 +8,10 @@
 {
   config = lib.mkMerge [
     {
-      firefox.extraExtensions."clipper@obsidian.md" = "web-clipper-obsidian";
+      firefox.extraExtensions."clipper@obsidian.md" = {
+        slug = "web-clipper-obsidian";
+        allowInPrivate = false;
+      };
     }
     # Macs install apps with Homebrew, NixOS from nixpkgs
     (

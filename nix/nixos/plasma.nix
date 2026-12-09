@@ -21,5 +21,8 @@
   programs.kde-pim.enable = false;
 
   # Media controls and notifications; Plasma installs its native messaging host
-  firefox.extraExtensions."plasma-browser-integration@kde.org" = "plasma-integration";
+  firefox.extraExtensions."plasma-browser-integration@kde.org" = {
+    slug = "plasma-integration";
+    allowInPrivate = true;
+  };
 }

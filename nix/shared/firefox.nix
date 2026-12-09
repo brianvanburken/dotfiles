@@ -8,9 +8,22 @@
 {
   options.firefox = {
     extraExtensions = lib.mkOption {
-      type = lib.types.attrsOf lib.types.str;
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            slug = lib.mkOption {
+              type = lib.types.str;
+              description = "The extension's slug on addons.mozilla.org.";
+            };
+            allowInPrivate = lib.mkOption {
+              type = lib.types.bool;
+              description = "Whether the extension runs in private windows.";
+            };
+          };
+        }
+      );
       default = { };
-      description = "Extensions force-installed by this machine's profiles: extension ID to its addons.mozilla.org slug.";
+      description = "Extensions force-installed by this machine's profiles, by extension ID.";
     };
     policies = lib.mkOption {
       type = lib.types.attrs;

@@ -8,17 +8,29 @@
 let
   # Extension ID to its slug on addons.mozilla.org
   extensions = {
-    "uBlock0@raymondhill.net" = "ublock-origin";
-    "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
-    "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = "auto-tab-discard";
+    "uBlock0@raymondhill.net" = {
+      slug = "ublock-origin";
+      allowInPrivate = false;
+    };
+    "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
+      slug = "vimium-ff";
+      allowInPrivate = true;
+    };
+    "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = {
+      slug = "auto-tab-discard";
+      allowInPrivate = false;
+    };
   }
   // extraExtensions;
-  forceInstallFromAddonsMozillaOrg = slug: {
-    installation_mode = "force_installed";
-    install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-    # In the extensions panel, even when the extension asks for the toolbar
-    default_area = "menupanel";
-  };
+  forceInstallFromAddonsMozillaOrg =
+    { slug, allowInPrivate }:
+    {
+      installation_mode = "force_installed";
+      install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+      # In the extensions panel, even when the extension asks for the toolbar
+      default_area = "menupanel";
+      private_browsing = allowInPrivate;
+    };
   # Applied on every start; changes made in Firefox last until it restarts
   applyOnEveryStart = value: {
     Value = value;
