@@ -21,6 +21,8 @@
   # Kontact, Merkuro, KMail and Akonadi; Proton Mail handles mail
   programs.kde-pim.enable = false;
   services.orca.enable = false;
+  # Night Light and light/dark switching use the fixed location set below
+  services.geoclue2.enable = false;
 
   # Plasma picks these up at the next login
   home-manager.users.${user.name} =
@@ -42,6 +44,12 @@
       # Saves memory and disk I/O; KRunner still finds apps, but no longer files
       home.activation.disableFileIndexing = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${kwriteconfig6} --file baloofilerc --group "Basic Settings" --key Indexing-Enabled false
+      '';
+      # Amsterdam, for the sunset and sunrise times of Night Light and light/dark switching
+      home.activation.setFixedLocation = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${kwriteconfig6} --file knighttimerc --group Location --key Automatic false
+        run ${kwriteconfig6} --file knighttimerc --group Location --key Latitude 52.37
+        run ${kwriteconfig6} --file knighttimerc --group Location --key Longitude 4.90
       '';
     };
 
