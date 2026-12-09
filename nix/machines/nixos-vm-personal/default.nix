@@ -7,6 +7,6 @@
     ./hardware-configuration.nix
   ];
 
-  # Must match the release the VM was installed with
+  # Must match the release this machine was installed with
   system.stateVersion = "26.11";
 }
