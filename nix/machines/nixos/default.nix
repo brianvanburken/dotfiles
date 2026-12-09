@@ -52,8 +52,24 @@
   # Kontact, Merkuro, KMail and Akonadi; Proton Mail handles mail
   programs.kde-pim.enable = false;
 
-  # Replaces Konsole, and reads config/ghostty like on macOS
-  environment.systemPackages = [ pkgs.ghostty ];
+  environment.systemPackages = with pkgs; [
+    calibre
+    # Replaces Konsole, and reads config/ghostty like on macOS
+    ghostty
+    gridcraft
+    obsidian
+    (callPackage ./openexpress.nix { })
+    proton-vpn
+    signal-desktop
+    wordcraft
+  ];
+  # openExpress reaches Garmin watches over MTP
+  services.gvfs.enable = true;
+
+  home-manager.users.${user.name}.imports = [ ../../home/claude.nix ];
+  # Home Manager does not manage fish, so its session variables never load
+  environment.variables.CLAUDE_CONFIG_DIR =
+    config.home-manager.users.${user.name}.programs.claude-code.configDir;
 
   programs.firefox = {
     enable = true;

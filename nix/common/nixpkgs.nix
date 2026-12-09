@@ -6,6 +6,7 @@
     lib.elem (lib.getName pkg) [
       "claude-code"
       "copilot-language-server"
+      "obsidian"
     ];
 
   # For packages where the 26.11 release lags far behind, used as pkgs.unstable.<name>
