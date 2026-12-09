@@ -22,6 +22,9 @@
     use-xdg-base-directories = true;
   };
 
+  # Git signs with the agent's first key
+  programs.ssh.startAgent = true;
+
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
 
