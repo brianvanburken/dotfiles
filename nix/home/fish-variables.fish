@@ -1,8 +1,8 @@
 # Universal variables baked into a read-only fish_variables by nix/home/fish.nix.
 # Usage: fish fish-variables.fish <home directory>
 # EDITOR, VISUAL, XDG_CONFIG_DIRS, XDG_DATA_DIRS
-# and, on brainbook, CLAUDE_CONFIG_DIR come from nix-darwin instead.
-# Homebrew's PATH and HOMEBREW_* settings live in nix/machines/darwin-shared/homebrew.nix.
+# and, with a personal profile, CLAUDE_CONFIG_DIR come from the system configuration instead.
+# Homebrew's PATH and HOMEBREW_* settings live in nix/darwin/homebrew.nix.
 set -l home $argv[1]
 
 # Block ads and other analytics

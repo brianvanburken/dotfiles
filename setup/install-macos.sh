@@ -118,10 +118,10 @@ else
     ok "Dotfiles already present"
 fi
 
-# Each nix/machines file is a profile named after the hostname it sets
-profiles=("${DOT_DIR}"/nix/machines/*.nix(N:t:r))
+# Each nix/machines/macos-* directory is a profile named after the hostname it sets
+profiles=("${DOT_DIR}"/nix/machines/macos-*(N/:t))
 if (( ${#profiles} == 0 )); then
-    error "No profiles found. Create ${DOT_DIR}/nix/machines/<hostname>.nix, git add it and re-run this script."
+    error "No profiles found. Create ${DOT_DIR}/nix/machines/macos-<form>-<purpose>/default.nix, git add it and re-run this script."
     exit 1
 fi
 input "Pick the profile for this machine"

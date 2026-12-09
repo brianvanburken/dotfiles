@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../common
+    ../shared
     ./firefox.nix
     ./fish.nix
     ./homebrew.nix
@@ -27,4 +27,5 @@
   networking.applicationFirewall.enable = true;
 
   users.users.${user.name}.home = "/Users/${user.name}";
+  home-manager.users.${user.name}.imports = [ ./home ];
 }

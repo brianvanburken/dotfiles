@@ -1,21 +1,7 @@
-{
-  config,
-  inputs,
-  user,
-  ...
-}:
+{ inputs, ... }:
 
 {
-  imports = [ ./darwin-shared ];
-
-  system.stateVersion = 7;
-
-  networking.computerName = "BrainBook";
-
-  home-manager.users.${user.name}.imports = [ ../home/claude.nix ];
-  # Home Manager does not manage fish, so its session variables never load
-  environment.variables.CLAUDE_CONFIG_DIR =
-    config.home-manager.users.${user.name}.programs.claude-code.configDir;
+  imports = [ ../shared/claude.nix ];
 
   firefox.extraExtensionInstallUrls = {
     "{d0210f13-a970-4f1e-8322-0f76ec80adde}" =

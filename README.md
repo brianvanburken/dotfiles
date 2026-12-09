@@ -8,6 +8,17 @@ On a freshly wiped Mac (Apple Silicon):
 
 ## Apply changes
 
-From the repository root:
+From the repository root, on macOS:
 
 `sudo darwin-rebuild switch --flake .`
+
+On NixOS:
+
+`sudo nixos-rebuild switch --flake .`
+
+## Layout
+
+- `nix/machines/<os>-<form>-<purpose>/`: one machine, named after its hostname. `macos-` machines build with nix-darwin, `nixos-` machines with NixOS.
+- `nix/shared`, `nix/darwin`, `nix/nixos`: modules for every machine, every Mac and every NixOS machine. Each machine imports its own profiles from these, like `personal.nix` or `plasma.nix`.
+- `nix/home`, `nix/darwin/home`: Home Manager for every machine and for Macs only.
+- `config/shared`, `config/darwin`: dotfiles linked into `~/.config` on every machine and on Macs only.

@@ -49,11 +49,11 @@
     let
       inherit (nixpkgs) lib;
 
-      # Each .nix file in nix/machines is one Mac, named after its LocalHostName
-      machineFiles = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
-        builtins.readDir ./nix/machines
+      # Each directory in nix/machines is one machine, named after its hostname: <os>-<form>-<purpose>
+      machineNames = lib.attrNames (
+        lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./nix/machines)
       );
-      macNames = map (lib.removeSuffix ".nix") (builtins.attrNames machineFiles);
+      machineNamesStartingWith = prefix: lib.filter (lib.hasPrefix prefix) machineNames;
 
       mkMac =
         hostName:
@@ -64,7 +64,7 @@
           };
           modules = [
             home-manager.darwinModules.home-manager
-            ./nix/machines/${hostName}.nix
+            ./nix/machines/${hostName}
             {
               networking.hostName = hostName;
               system.defaults.smb.NetBIOSName = hostName;
@@ -72,9 +72,8 @@
           ];
         };
 
-      darwinConfigurations = lib.genAttrs macNames mkMac;
+      darwinConfigurations = lib.genAttrs (machineNamesStartingWith "macos-") mkMac;
 
-      # A directory in nix/machines, so it isn't mistaken for a Mac
       mkNixos =
         hostName:
         nixpkgs.lib.nixosSystem {
@@ -90,10 +89,14 @@
           ];
         };
 
-      nixosConfigurations.nixos = mkNixos "nixos";
+      nixosConfigurations = lib.genAttrs (machineNamesStartingWith "nixos-") mkNixos;
 
-      # `nix flake check` builds every Mac
-      checks.aarch64-darwin = lib.mapAttrs (_: machine: machine.system) darwinConfigurations;
+      # `nix flake check` builds every machine of the platform it runs on
+      checks = lib.foldl' lib.recursiveUpdate { } (
+        lib.mapAttrsToList (name: machine: {
+          ${machine.pkgs.stdenv.hostPlatform.system}.${name} = machine.config.system.build.toplevel;
+        }) (darwinConfigurations // nixosConfigurations)
+      );
 
       forEachSystem =
         mkOutput:

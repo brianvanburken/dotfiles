@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./firefox.nix
     ./fish.nix
     ./nixpkgs.nix
     ./packages.nix
