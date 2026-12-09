@@ -1,5 +1,5 @@
 {
-  description = "macOS dotfiles";
+  description = "macOS and NixOS dotfiles";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
@@ -48,7 +48,6 @@
     }@inputs:
     let
       inherit (nixpkgs) lib;
-      user.name = "brian.vanburken";
 
       # Each .nix file in nix/machines is one Mac, named after its LocalHostName
       machineFiles = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
@@ -59,7 +58,10 @@
       mkMac =
         hostName:
         nix-darwin.lib.darwinSystem {
-          specialArgs = { inherit inputs user; };
+          specialArgs = {
+            inherit inputs;
+            user.name = "brian.vanburken";
+          };
           modules = [
             home-manager.darwinModules.home-manager
             ./nix/machines/${hostName}.nix
@@ -72,11 +74,29 @@
 
       darwinConfigurations = lib.genAttrs macNames mkMac;
 
+      # A directory in nix/machines, so it isn't mistaken for a Mac
+      mkNixos =
+        hostName:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            # NixOS doesn't allow dots in user names
+            user.name = "brianvanburken";
+          };
+          modules = [
+            home-manager.nixosModules.home-manager
+            ./nix/machines/${hostName}
+            { networking.hostName = hostName; }
+          ];
+        };
+
+      nixosConfigurations.nixos = mkNixos "nixos";
+
       # `nix flake check` builds every Mac
       checks.aarch64-darwin = lib.mapAttrs (_: machine: machine.system) darwinConfigurations;
     in
     {
-      inherit darwinConfigurations checks;
+      inherit darwinConfigurations nixosConfigurations checks;
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
       devShells.aarch64-darwin.default =
         let

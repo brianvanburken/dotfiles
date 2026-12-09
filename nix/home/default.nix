@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   repository = ../..;
@@ -36,8 +41,10 @@ in
 
   lib.dotfiles = { inherit mkCheckoutSymlink; };
 
-  targets.darwin.copyApps.enable = false;
-  targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 300;
+  targets.darwin = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    copyApps.enable = false;
+    currentHostDefaults."com.apple.screensaver".idleTime = 300;
+  };
 
   xdg.enable = true;
   xdg.configFile = lib.mapAttrs (
