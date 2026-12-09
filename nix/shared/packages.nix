@@ -15,7 +15,6 @@
     gitleaks
     jq
     ripgrep
-    yt-dlp
     zoxide
   ];
 }

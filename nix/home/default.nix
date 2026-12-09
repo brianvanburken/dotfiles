@@ -40,6 +40,7 @@ in
     ./neovim.nix
     ./ripgrep.nix
     ./ssh.nix
+    ./yt-dlp.nix
   ];
 
   home.stateVersion = "26.11";
