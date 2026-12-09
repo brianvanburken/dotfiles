@@ -12,6 +12,9 @@ font-feature = -calt
 
 macos-titlebar-style = tabs
 macos-titlebar-proxy-icon = hidden
+# Linux: KDE defaults to its own titlebar, which hides the GTK one
+window-decoration = client
+gtk-titlebar-style = tabs
 theme = dark:Ayu,light:Ayu Light
 unfocused-split-opacity = 0.6
 window-theme = system
