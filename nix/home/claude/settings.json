@@ -30,5 +30,10 @@
   "spinnerTipsEnabled": false,
   "tui": "fullscreen",
   "theme": "auto",
-  "preferredNotifChannel": "terminal_bell"
+  "preferredNotifChannel": "terminal_bell",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  }
 }
