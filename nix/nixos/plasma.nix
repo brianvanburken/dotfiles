@@ -3,6 +3,8 @@
 {
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
+  # No installed app uses Qt 5; one added later would lose the Breeze look
+  services.desktopManager.plasma6.enableQt5Integration = false;
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     # Can't manage Nix packages; installed only because Plasma enables fwupd
     discover
@@ -24,6 +26,9 @@
   # Night Light and light/dark switching use the fixed location set below
   services.geoclue2.enable = false;
 
+  # Electron apps and Spotify skip XWayland, so text stays sharp when scaled
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # Plasma picks these up at the next login
   home-manager.users.${user.name} =
     { lib, ... }:
@@ -44,6 +49,10 @@
       # Saves memory and disk I/O; KRunner still finds apps, but no longer files
       home.activation.disableFileIndexing = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${kwriteconfig6} --file baloofilerc --group "Basic Settings" --key Indexing-Enabled false
+      '';
+      # Warmer screen colors from sunset to sunrise
+      home.activation.enableNightLight = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${kwriteconfig6} --file kwinrc --group NightColor --key Active true
       '';
       # Amsterdam, for the sunset and sunrise times of Night Light and light/dark switching
       home.activation.setFixedLocation = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
