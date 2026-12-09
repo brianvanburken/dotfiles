@@ -22,14 +22,26 @@
   programs.kde-pim.enable = false;
   services.orca.enable = false;
 
-  # Like Cmd-Space for Tinycast on macOS; Plasma picks it up at the next login
+  # Plasma picks these up at the next login
   home-manager.users.${user.name} =
     { lib, ... }:
+    let
+      kwriteconfig6 = lib.getExe' pkgs.kdePackages.kconfig "kwriteconfig6";
+    in
     {
+      # Like Cmd-Space for Tinycast on macOS
       home.activation.openKrunnerWithSuperSpace = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${lib.getExe' pkgs.kdePackages.kconfig "kwriteconfig6"} --file kglobalshortcutsrc \
+        run ${kwriteconfig6} --file kglobalshortcutsrc \
           --group services --group org.kde.krunner.desktop \
           --key _launch $'Meta+Space\tAlt+Space\tAlt+F2\tSearch'
+      '';
+      # Windows and menus open instantly, and slow GPUs draw fewer frames
+      home.activation.disableAnimations = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${kwriteconfig6} --file kdeglobals --group KDE --key AnimationDurationFactor 0
+      '';
+      # Saves memory and disk I/O; KRunner still finds apps, but no longer files
+      home.activation.disableFileIndexing = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run ${kwriteconfig6} --file baloofilerc --group "Basic Settings" --key Indexing-Enabled false
       '';
     };
 
