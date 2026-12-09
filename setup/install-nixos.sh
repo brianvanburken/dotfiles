@@ -194,7 +194,7 @@ done
 
 # Kept out of the repo. Lists every machine's signing key so their commits verify.
 action "Writing allowed signers from GitHub"
-git_email="$(git config --file "${DOT_DIR}/config/shared/git/config" user.email)"
+git_email="$(nix eval --raw "${DOT_DIR}#nixosConfigurations.${machine_hostname}.config.home-manager.users" --apply "users: users.\"$(whoami)\".programs.git.settings.user.email")"
 gh api user/ssh_signing_keys --paginate --jq '.[] | "\(.title)\t\(.key)"' |
     while IFS=$'\t' read -r key_title key; do
         printf '# %s\n%s %s\n' "$key_title" "$git_email" "$key"
