@@ -78,6 +78,11 @@ in
 {
   home.packages = [ neovim ];
 
+  xdg.configFile.nvim = {
+    source = ./neovim;
+    recursive = true;
+  };
+
   xdg.dataFile =
     lib.mapAttrs' (
       name: plugin: lib.nameValuePair "nvim/site/pack/nix/opt/${name}" { source = plugin; }
