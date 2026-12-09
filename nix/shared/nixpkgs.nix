@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ lib, ... }:
 
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -9,14 +9,4 @@
       "obsidian"
       "spotify"
     ];
-
-  # For packages where the 26.11 release lags far behind, used as pkgs.unstable.<name>
-  nixpkgs.overlays = [
-    (_final: prev: {
-      unstable = import inputs.nixpkgs-unstable {
-        inherit (prev.stdenv.hostPlatform) system;
-        inherit (prev) config;
-      };
-    })
-  ];
 }

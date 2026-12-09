@@ -7,8 +7,6 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    # For packages where the 26.11 release lags far behind
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     # Pins Homebrew and its taps, so casks and formulae only change with flake.lock
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-homebrew.inputs.brew-src.follows = "brew-src";

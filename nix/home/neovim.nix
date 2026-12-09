@@ -25,12 +25,12 @@ let
   withDependencies =
     plugin: [ plugin ] ++ lib.concatMap withDependencies (plugin.dependencies or [ ]);
 
-  # From unstable so grammars stay close to upstream; queries ship with them
+  # Queries ship with the grammars
   treesitterGrammars = pkgs.symlinkJoin {
     name = "treesitter-grammars";
     paths = lib.unique (
       lib.concatMap withDependencies
-        (pkgs.unstable.vimPlugins.nvim-treesitter.withPlugins (
+        (pkgs.vimPlugins.nvim-treesitter.withPlugins (
           grammars: with grammars; [
             bash
             css
@@ -71,7 +71,7 @@ let
     "flash.nvim" = flash-nvim;
     "lsp-progress.nvim" = lsp-progress-nvim;
     "nvim-surround" = nvim-surround;
-    "nvim-treesitter" = pkgs.unstable.vimPlugins.nvim-treesitter;
+    "nvim-treesitter" = pkgs.vimPlugins.nvim-treesitter;
     "vim-startuptime" = vim-startuptime;
   };
 in

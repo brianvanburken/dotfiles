@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   inputs,
   ...
 }:
@@ -8,7 +7,6 @@
 {
   programs.claude-code = {
     enable = true;
-    package = pkgs.unstable.claude-code;
     configDir = "${config.xdg.configHome}/claude";
     context = ./claude/CLAUDE.md;
     plugins.mattpocock-skills = inputs.mattpocock-skills;
