@@ -1,4 +1,9 @@
-{ pkgs, user, ... }:
+{
+  lib,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   imports = [
@@ -24,13 +29,18 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
 
-  environment.systemPackages = with pkgs; [
-    # Reads config/shared/ghostty like on macOS
-    ghostty
-    gridcraft
-    obsidian
-    wordcraft
-  ];
+  # Some apps only exist for x86_64-linux, so other platforms skip them
+  environment.systemPackages = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
+    with pkgs;
+    [
+      # Reads config/shared/ghostty like on macOS
+      ghostty
+      gridcraft
+      obsidian
+      spotify
+      wordcraft
+    ]
+  );
 
   users.users.${user.name} = {
     isNormalUser = true;

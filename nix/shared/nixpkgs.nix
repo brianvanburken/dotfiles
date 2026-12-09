@@ -7,6 +7,7 @@
       "claude-code"
       "copilot-language-server"
       "obsidian"
+      "spotify"
     ];
 
   # For packages where the 26.11 release lags far behind, used as pkgs.unstable.<name>
