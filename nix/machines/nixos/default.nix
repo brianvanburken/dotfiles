@@ -49,6 +49,8 @@
     plasma-keyboard
     qrca
   ];
+  # Kontact, Merkuro, KMail and Akonadi; Proton Mail handles mail
+  programs.kde-pim.enable = false;
 
   # Replaces Konsole, and reads config/ghostty like on macOS
   environment.systemPackages = [ pkgs.ghostty ];
