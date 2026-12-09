@@ -19,5 +19,9 @@
       slug = "woordenboek-nederlands";
       allowInPrivate = true;
     };
+    "gdpr@cavi.au.dk" = {
+      slug = "consent-o-matic";
+      allowInPrivate = false;
+    };
   };
 }
