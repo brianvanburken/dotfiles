@@ -6,6 +6,10 @@ On a freshly wiped Mac (Apple Silicon):
 
 `zsh -c "$(curl -fsSL https://raw.githubusercontent.com/brianvanburken/dotfiles/main/setup/install-macos.sh)"`
 
+On a fresh NixOS install, logged in as the user from `flake.nix`:
+
+`bash -c "$(curl -fsSL https://raw.githubusercontent.com/brianvanburken/dotfiles/main/setup/install-nixos.sh)"`
+
 ## Apply changes
 
 From the repository root, on macOS:

@@ -3,7 +3,7 @@
     ../../nixos
     ../../nixos/plasma.nix
     ../../nixos/personal.nix
-    # Generated in the VM by `nixos-generate-config --show-hardware-config`
+    # Written by setup/install-nixos.sh
     ./hardware-configuration.nix
   ];
 
