@@ -13,6 +13,7 @@
     gh
     git
     gitleaks
+    htop
     jq
     ripgrep
     zoxide
