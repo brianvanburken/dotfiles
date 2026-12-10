@@ -39,8 +39,6 @@
   environment.systemPackages = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
     with pkgs;
     [
-      # Configured by nix/home/ghostty.nix, like on macOS
-      ghostty
       # Qt build so it matches Plasma's theme and file dialogs
       libreoffice-qt
       spotify

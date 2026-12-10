@@ -12,6 +12,7 @@ let
 in
 {
   imports = [
+    ./alacritty.nix
     ./aube.nix
     ./direnv.nix
     ./fish.nix

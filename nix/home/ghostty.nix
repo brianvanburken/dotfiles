@@ -1,9 +1,10 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs.ghostty = {
-    enable = true;
-    # Installed by nix/darwin/homebrew.nix and nix/nixos/default.nix
+    # NixOS uses alacritty.nix: lighter, and it runs on the VM's weaker GPU
+    enable = pkgs.stdenv.hostPlatform.isDarwin;
+    # Installed by nix/darwin/homebrew.nix
     package = null;
     # Needs the package
     systemd.enable = false;
@@ -42,15 +43,9 @@
       window-save-state = "always";
       quit-after-last-window-closed = true;
       confirm-close-surface = false;
-    }
-    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+
       macos-titlebar-style = "tabs";
       macos-titlebar-proxy-icon = "hidden";
-    }
-    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-      # KDE defaults to its own titlebar, which hides the GTK one
-      window-decoration = "client";
-      gtk-titlebar-style = "tabs";
     };
   };
 }

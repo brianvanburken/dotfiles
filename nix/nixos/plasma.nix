@@ -11,7 +11,7 @@
     elisa
     kate
     khelpcenter
-    # Ghostty replaces it
+    # Alacritty replaces it
     konsole
     krdp
     okular
