@@ -26,8 +26,8 @@
   # Night Light and light/dark switching use the fixed location set below
   services.geoclue2.enable = false;
 
-  # Electron apps and Spotify skip XWayland, so text stays sharp when scaled
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  # Git signs with the agent's first key
+  programs.ssh.startAgent = true;
 
   # Plasma picks these up at the next login
   home-manager.users.${user.name} =

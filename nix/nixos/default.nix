@@ -29,8 +29,8 @@
   };
   nix.optimise.automatic = true;
 
-  # Git signs with the agent's first key
-  programs.ssh.startAgent = true;
+  # Electron apps and Spotify skip XWayland, so text stays sharp when scaled
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
