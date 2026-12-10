@@ -33,6 +33,10 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   networking.networkmanager.enable = true;
+  # No machine has a SIM or mobile broadband modem
+  networking.modemmanager.enable = false;
+  # Text-to-speech for screen readers and Firefox's Listen button; unused, and its voices take disk space
+  services.speechd.enable = false;
   time.timeZone = "Europe/Amsterdam";
 
   # Some apps only exist for x86_64-linux, so other platforms skip them
