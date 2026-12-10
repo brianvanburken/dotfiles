@@ -1,4 +1,9 @@
-{ pkgs, user, ... }:
+{
+  inputs,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   services.displayManager.sddm.enable = true;
@@ -30,37 +35,34 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Plasma picks these up at the next login
-  home-manager.users.${user.name} =
-    { lib, ... }:
-    let
-      kwriteconfig6 = lib.getExe' pkgs.kdePackages.kconfig "kwriteconfig6";
-    in
-    {
+  home-manager.users.${user.name} = {
+    imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+    programs.plasma = {
+      enable = true;
       # Like Cmd-Space for Tinycast on macOS
-      home.activation.openKrunnerWithSuperSpace = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${kwriteconfig6} --file kglobalshortcutsrc \
-          --group services --group org.kde.krunner.desktop \
-          --key _launch $'Meta+Space\tAlt+Space\tAlt+F2\tSearch'
-      '';
-      # Windows and menus open instantly, and slow GPUs draw fewer frames
-      home.activation.disableAnimations = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${kwriteconfig6} --file kdeglobals --group KDE --key AnimationDurationFactor 0
-      '';
-      # Saves memory and disk I/O; KRunner still finds apps, but no longer files
-      home.activation.disableFileIndexing = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${kwriteconfig6} --file baloofilerc --group "Basic Settings" --key Indexing-Enabled false
-      '';
-      # Warmer screen colors from sunset to sunrise
-      home.activation.enableNightLight = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${kwriteconfig6} --file kwinrc --group NightColor --key Active true
-      '';
-      # Amsterdam, for the sunset and sunrise times of Night Light and light/dark switching
-      home.activation.setFixedLocation = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${kwriteconfig6} --file knighttimerc --group Location --key Automatic false
-        run ${kwriteconfig6} --file knighttimerc --group Location --key Latitude 52.37
-        run ${kwriteconfig6} --file knighttimerc --group Location --key Longitude 4.90
-      '';
+      krunner.shortcuts.launch = [
+        "Meta+Space"
+        "Alt+Space"
+        "Alt+F2"
+        "Search"
+      ];
+      configFile = {
+        # Windows and menus open instantly, and slow GPUs draw fewer frames
+        kdeglobals.KDE.AnimationDurationFactor = 0;
+        # Saves memory and disk I/O; KRunner still finds apps, but no longer files
+        baloofilerc."Basic Settings"."Indexing-Enabled" = false;
+        # Warmer screen colors from sunset to sunrise. Not kwin.nightLight, which
+        # would also remove the other Night Light settings.
+        kwinrc.NightColor.Active = true;
+        # Amsterdam, for the sunset and sunrise times of Night Light and light/dark switching
+        knighttimerc.Location = {
+          Automatic = false;
+          Latitude = 52.37;
+          Longitude = 4.90;
+        };
+      };
     };
+  };
 
   # Media controls and notifications; Plasma installs its native messaging host
   firefox.extraExtensions."plasma-browser-integration@kde.org" = {
