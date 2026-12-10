@@ -34,13 +34,12 @@
       "firefox"
       "flux-app"
       "ghostty"
-      "gridcraft"
       "iina"
       "keka"
+      "libreoffice"
       "spotify"
       "terminal-browser"
       "tinycast"
-      "wordcraft"
     ];
   };
 

@@ -41,9 +41,9 @@
     [
       # Configured by nix/home/ghostty.nix, like on macOS
       ghostty
-      gridcraft
+      # Qt build so it matches Plasma's theme and file dialogs
+      libreoffice-qt
       spotify
-      wordcraft
     ]
   );
 
