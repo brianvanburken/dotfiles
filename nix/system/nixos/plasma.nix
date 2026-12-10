@@ -46,14 +46,17 @@
         "Alt+F2"
         "Search"
       ];
+      # Warmer screen colors from sunset to sunrise
+      kwin.nightLight = {
+        enable = true;
+        # The warmest KWin allows
+        temperature.night = 1000;
+      };
       configFile = {
         # Windows and menus open instantly, and slow GPUs draw fewer frames
         kdeglobals.KDE.AnimationDurationFactor = 0;
         # Saves memory and disk I/O; KRunner still finds apps, but no longer files
         baloofilerc."Basic Settings"."Indexing-Enabled" = false;
-        # Warmer screen colors from sunset to sunrise. Not kwin.nightLight, which
-        # would also remove the other Night Light settings.
-        kwinrc.NightColor.Active = true;
         # Amsterdam, for the sunset and sunrise times of Night Light and light/dark switching
         knighttimerc.Location = {
           Automatic = false;
