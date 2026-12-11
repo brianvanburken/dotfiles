@@ -5,7 +5,7 @@
   xdg.configFile."terminal-browser/settings.json".source =
     (pkgs.formats.json { }).generate "settings.json"
       {
-        "search.engine" = "https://www.google.com/search?q=%s&udm=14";
+        "search.engine" = "https://www.ecosia.org/search?q=%s";
         "search.suggestions" = "off";
         "telemetry.usage" = "off";
         "telemetry.crashReports" = "off";
