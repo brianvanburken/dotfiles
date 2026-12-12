@@ -30,17 +30,6 @@
     onActivation.cleanup = "zap";
     # Listed so cleanup doesn't untap them
     taps = builtins.attrNames config.nix-homebrew.taps;
-    casks = [
-      "firefox"
-      "flux-app"
-      "ghostty"
-      "iina"
-      "keka"
-      "libreoffice"
-      "spotify"
-      "terminal-browser"
-      "tinycast"
-    ];
   };
 
   environment.systemPath = [

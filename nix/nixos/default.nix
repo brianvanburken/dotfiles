@@ -1,14 +1,9 @@
-{
-  lib,
-  pkgs,
-  user,
-  ...
-}:
+{ inputs, user, ... }:
 
 {
   imports = [
+    inputs.home-manager.nixosModules.home-manager
     ../shared
-    ./firefox.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -29,23 +24,8 @@
   };
   nix.optimise.automatic = true;
 
-  # Git signs with the agent's first key
-  programs.ssh.startAgent = true;
-
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
-
-  # Some apps only exist for x86_64-linux, so other platforms skip them
-  environment.systemPackages = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
-    with pkgs;
-    [
-      # Configured by nix/home/ghostty.nix, like on macOS
-      ghostty
-      # Qt build so it matches Plasma's theme and file dialogs
-      libreoffice-qt
-      spotify
-    ]
-  );
 
   users.users.${user.name} = {
     isNormalUser = true;
@@ -53,6 +33,5 @@
       "networkmanager"
       "wheel"
     ];
-    shell = pkgs.fish;
   };
 }

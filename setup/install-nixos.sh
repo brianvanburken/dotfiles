@@ -6,7 +6,7 @@ set -o pipefail
 # Location where to store code
 readonly DEV_DIR="${HOME}/Developer"
 
-# Location where to store configurations. Fixed, because nix/home/default.nix
+# Location where to store configurations. Fixed, because nix/shared/home.nix
 # links app-written configs to this checkout.
 readonly DOT_DIR="${DEV_DIR}/personal/dotfiles"
 
@@ -105,26 +105,26 @@ else
     ok "Dotfiles already present"
 fi
 
-# Each nix/machines/nixos-* directory is a profile named after the hostname it sets
-profiles=()
-for profile_dir in "${DOT_DIR}"/nix/machines/nixos-*/; do
-    [[ -d "$profile_dir" ]] && profiles+=("$(basename "$profile_dir")")
+# Each nix/machines/nixos-* directory is a machine named after the hostname it sets
+machine_names=()
+for machine_dir in "${DOT_DIR}"/nix/machines/nixos-*/; do
+    [[ -d "$machine_dir" ]] && machine_names+=("$(basename "$machine_dir")")
 done
-if (( ${#profiles[@]} == 0 )); then
-    error "No profiles found. Create ${DOT_DIR}/nix/machines/nixos-<form>-<purpose>/default.nix, git add it and re-run this script."
+if (( ${#machine_names[@]} == 0 )); then
+    error "No machines found. Create ${DOT_DIR}/nix/machines/nixos-<form>-<purpose>/default.nix, git add it and re-run this script."
     exit 1
 fi
-input "Pick the profile for this machine"
+input "Pick the machine to install"
 PS3="> "
-select machine_hostname in "${profiles[@]}"; do
+select machine_hostname in "${machine_names[@]}"; do
     [[ -n "$machine_hostname" ]] && break
 done
 if [[ -z "$machine_hostname" ]]; then
-    error "No profile picked."
+    error "No machine picked."
     exit 1
 fi
 readonly machine_hostname
-ok "Using the ${machine_hostname} profile"
+ok "Using the ${machine_hostname} machine"
 
 # Disk UUIDs change with every install, so it always describes this machine
 action "Writing the hardware configuration"
@@ -135,10 +135,10 @@ sudo nixos-generate-config --show-hardware-config > "$hardware_config"
 git -C "$DOT_DIR" add "$hardware_config"
 ok "Wrote ${hardware_config}, commit it when it changed"
 
-# The profile sets no password, so only a user created by the installer can log in
-user_in_profile="$(nix eval "${DOT_DIR}#nixosConfigurations.${machine_hostname}.config.users.users" --apply "users: users ? \"$(whoami)\"")"
-if [[ "$user_in_profile" != "true" ]]; then
-    error "The ${machine_hostname} profile has no user $(whoami). Reinstall NixOS with the user name from flake.nix."
+# The machine sets no password, so only a user created by the installer can log in
+machine_has_user="$(nix eval "${DOT_DIR}#nixosConfigurations.${machine_hostname}.config.users.users" --apply "users: users ? \"$(whoami)\"")"
+if [[ "$machine_has_user" != "true" ]]; then
+    error "The ${machine_hostname} machine has no user $(whoami). Reinstall NixOS with the user name from flake.nix."
     exit 1
 fi
 

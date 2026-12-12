@@ -9,7 +9,7 @@ export XDG_CONFIG_HOME="${HOME}/.config"
 # Location where to store code
 readonly DEV_DIR="${HOME}/Developer"
 
-# Location where to store configurations. Fixed, because nix/home/default.nix
+# Location where to store configurations. Fixed, because nix/shared/home.nix
 # links app-written configs to this checkout.
 readonly DOT_DIR="${DEV_DIR}/personal/dotfiles"
 
@@ -118,23 +118,23 @@ else
     ok "Dotfiles already present"
 fi
 
-# Each nix/machines/macos-* directory is a profile named after the hostname it sets
-profiles=("${DOT_DIR}"/nix/machines/macos-*(N/:t))
-if (( ${#profiles} == 0 )); then
-    error "No profiles found. Create ${DOT_DIR}/nix/machines/macos-<form>-<purpose>/default.nix, git add it and re-run this script."
+# Each nix/machines/macos-* directory is a machine named after the hostname it sets
+machine_names=("${DOT_DIR}"/nix/machines/macos-*(N/:t))
+if (( ${#machine_names} == 0 )); then
+    error "No machines found. Create ${DOT_DIR}/nix/machines/macos-<form>-<purpose>/default.nix, git add it and re-run this script."
     exit 1
 fi
-input "Pick the profile for this machine"
+input "Pick the machine to install"
 PS3="> "
-select machine_hostname in "${profiles[@]}"; do
+select machine_hostname in "${machine_names[@]}"; do
     [[ -n "$machine_hostname" ]] && break
 done
 if [[ -z "$machine_hostname" ]]; then
-    error "No profile picked."
+    error "No machine picked."
     exit 1
 fi
 readonly machine_hostname
-ok "Using the ${machine_hostname} profile"
+ok "Using the ${machine_hostname} machine"
 
 softwareupdates="$(softwareupdate -l 2> /dev/null)"
 if [[ "$softwareupdates" =~ "Recommended: YES" ]]; then

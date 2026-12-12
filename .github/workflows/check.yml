@@ -8,7 +8,7 @@ on:
 
 jobs:
   flake-check:
-    # Apple Silicon, matching the flake's only system
+    # Apple Silicon, matching every Mac in the flake
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

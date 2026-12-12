@@ -1,8 +1,10 @@
 {
   imports = [
     ../../nixos
-    ../../nixos/plasma.nix
-    ../../nixos/personal.nix
+    ../../modules/plasma.nix
+    ../../profiles/desktop.nix
+    ../../profiles/developer.nix
+    ../../profiles/personal.nix
     # Written by setup/install-nixos.sh
     ./hardware-configuration.nix
   ];

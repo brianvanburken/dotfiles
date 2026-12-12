@@ -41,7 +41,6 @@
     {
       nixpkgs,
       nix-darwin,
-      home-manager,
       ...
     }@inputs:
     let
@@ -58,10 +57,11 @@
         nix-darwin.lib.darwinSystem {
           specialArgs = {
             inherit inputs;
+            # For modules that set macOS- or NixOS-only options; pkgs can't decide which options exist
+            isDarwin = true;
             user.name = "brian.vanburken";
           };
           modules = [
-            home-manager.darwinModules.home-manager
             ./nix/machines/${hostName}
             { networking.hostName = hostName; }
           ];
@@ -74,11 +74,11 @@
         nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs;
+            isDarwin = false;
             # NixOS doesn't allow dots in user names
             user.name = "brianvanburken";
           };
           modules = [
-            home-manager.nixosModules.home-manager
             ./nix/machines/${hostName}
             { networking.hostName = hostName; }
           ];

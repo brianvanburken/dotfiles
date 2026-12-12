@@ -1,7 +1,9 @@
 {
   imports = [
     ../../darwin
-    ../../darwin/personal.nix
+    ../../profiles/desktop.nix
+    ../../profiles/developer.nix
+    ../../profiles/personal.nix
   ];
 
   system.stateVersion = 7;

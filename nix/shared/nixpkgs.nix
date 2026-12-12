@@ -1,12 +1,12 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    lib.elem (lib.getName pkg) [
-      "claude-code"
-      "copilot-language-server"
-      "obsidian"
-      "spotify"
-    ];
+  options.allowedUnfreePackageNames = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [ ];
+    description = "Names of the unfree packages that modules install, like spotify.";
+  };
+
+  config.nixpkgs.config.allowUnfreePredicate =
+    pkg: lib.elem (lib.getName pkg) config.allowedUnfreePackageNames;
 }
