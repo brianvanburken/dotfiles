@@ -1,3 +1,22 @@
+-- Nix profiles and dev shells add XDG search paths even when they ship no Neovim files.
+local unused = {}
+local function skip_missing(path)
+    if not vim.uv.fs_stat(path) then
+        unused[#unused + 1] = path
+        unused[#unused + 1] = path .. "/after"
+    end
+end
+for _, path in ipairs(vim.fn.stdpath("config_dirs")) do
+    skip_missing(path)
+end
+for _, path in ipairs(vim.fn.stdpath("data_dirs")) do
+    skip_missing(path .. "/site")
+end
+if #unused > 0 then
+    vim.opt.runtimepath:remove(unused)
+    vim.opt.packpath:remove(unused)
+end
+
 vim.loader.enable()
 
 vim.g.did_install_default_menus = 1
