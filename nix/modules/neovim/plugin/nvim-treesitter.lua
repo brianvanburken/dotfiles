@@ -5,7 +5,9 @@ vim.api.nvim_create_autocmd("FileType", {
         local lang = vim.treesitter.language.get_lang(args.match)
         if not lang or not vim.treesitter.language.add(lang) then return end
 
-        vim.cmd.packadd("nvim-treesitter")
+        if not vim.g.loaded_nvim_treesitter then
+            vim.cmd.packadd("nvim-treesitter")
+        end
         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         -- Built-in ftplugins (help, lua, markdown, query) already start
         -- treesitter, and starting again stacks a second highlighter on the
