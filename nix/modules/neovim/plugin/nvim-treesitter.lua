@@ -1,12 +1,14 @@
 -- Parsers are installed by Nix (nix/modules/neovim.nix); language.add()
 -- fails for languages without one, such as fff_input.
+local is_plugin_loaded = false
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
         local lang = vim.treesitter.language.get_lang(args.match)
         if not lang or not vim.treesitter.language.add(lang) then return end
 
-        if not vim.g.loaded_nvim_treesitter then
+        if not is_plugin_loaded then
             vim.cmd.packadd("nvim-treesitter")
+            is_plugin_loaded = true
         end
         vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         -- Built-in ftplugins (help, lua, markdown, query) already start
