@@ -84,21 +84,33 @@ in
     VISUAL = "nvim";
   };
 
-  home-manager.users.${user.name} = {
-    home.packages = [ neovim ];
+  home-manager.users.${user.name} =
+    { config, ... }:
+    let
+      # vim.loader only recompiles a Lua file when its mtime or size changes. Store files all
+      # have the same mtime, so an update that keeps the size would run the old bytecode.
+      clearLuaCache = ''rm -rf "${config.xdg.cacheHome}/nvim/luac"'';
+    in
+    {
+      home.packages = [ neovim ];
 
-    xdg.configFile.nvim = {
-      source = ./neovim;
-      recursive = true;
-    };
-
-    xdg.dataFile =
-      lib.mapAttrs' (
-        name: plugin: lib.nameValuePair "nvim/site/pack/nix/opt/${name}" { source = plugin; }
-      ) plugins
-      // {
-        # In start/ so parsers and queries are on the runtimepath without packadd
-        "nvim/site/pack/nix/start/treesitter-grammars".source = treesitterGrammars;
+      xdg.configFile.nvim = {
+        source = ./neovim;
+        recursive = true;
+        onChange = clearLuaCache;
       };
-  };
+
+      xdg.dataFile =
+        lib.mapAttrs' (
+          name: plugin:
+          lib.nameValuePair "nvim/site/pack/nix/opt/${name}" {
+            source = plugin;
+            onChange = clearLuaCache;
+          }
+        ) plugins
+        // {
+          # In start/ so parsers and queries are on the runtimepath without packadd
+          "nvim/site/pack/nix/start/treesitter-grammars".source = treesitterGrammars;
+        };
+    };
 }
