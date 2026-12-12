@@ -31,6 +31,10 @@ lib.mkMerge [
           fish ${./fish-variables.fish} ${lib.escapeShellArg config.home.homeDirectory}
           cp "$HOME/.config/fish/fish_variables" "$out"
         '';
+        zoxideExe = lib.getExe pkgs.zoxide;
+        zoxideInit = pkgs.runCommand "zoxide-init.fish" { } ''
+          ${zoxideExe} init fish --no-cmd > "$out"
+        '';
       in
       {
         xdg.configFile = {
@@ -39,6 +43,17 @@ lib.mkMerge [
             recursive = true;
           };
           "fish/fish_variables".source = fishVariables;
+          "fish/zoxide-init.fish".text = ''
+            # zoxide reads these options at init time. A Fish function can override the init command itself.
+            # -ef follows profile symlinks, so a separate binary earlier on PATH (e.g. in $CARGO_HOME/bin) generates its own hook.
+            if set -q _ZO_ECHO; or set -q _ZO_RESOLVE_SYMLINKS
+              or functions -q zoxide
+              or not test "$(command -s zoxide)" -ef ${zoxideExe}
+              zoxide init fish --no-cmd | source
+            else
+              source ${zoxideInit}
+            end
+          '';
         };
       };
   }
@@ -49,7 +64,14 @@ lib.mkMerge [
         # Sets PATH directly: fish_add_path and fish_user_paths each cost ~0.5 ms of startup.
         # CARGO_HOME is a universal variable from ./fish-variables.fish.
         programs.fish.shellInit = ''
-          set -gx PATH $CARGO_HOME/bin /run/current-system/sw/bin (string match -v -- $CARGO_HOME/bin (string match -v -- /run/current-system/sw/bin $PATH))
+          set -l cargo_bin $CARGO_HOME/bin
+          set -l system_bin /run/current-system/sw/bin
+          # Child shells usually inherit these entries in the right positions already.
+          if test "$PATH[1..2]" != "$cargo_bin:$system_bin"
+            or contains -- "$cargo_bin" $PATH[3..]
+            or contains -- "$system_bin" $PATH[3..]
+            set -gx PATH $cargo_bin $system_bin (string match -v -- "$cargo_bin" (string match -v -- "$system_bin" $PATH))
+          end
         '';
       }
     else
