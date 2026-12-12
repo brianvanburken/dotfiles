@@ -1,4 +1,4 @@
--- Parsers are installed by Nix (nix/home/neovim.nix); language.add()
+-- Parsers are installed by Nix (nix/modules/neovim.nix); language.add()
 -- fails for languages without one, such as fff_input.
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
