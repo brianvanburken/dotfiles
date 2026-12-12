@@ -29,4 +29,5 @@ in
   lib.dotfiles = { inherit mkCheckoutSymlink; };
 
   xdg.enable = true;
+  home.preferXdgDirectories = true;
 }

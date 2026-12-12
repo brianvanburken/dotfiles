@@ -1,10 +1,8 @@
-{ config, user, ... }:
-
 {
-  home-manager.users.${user.name}.imports = [ ../home/claude.nix ];
-  # Home Manager does not manage fish, so its session variables never load
-  environment.variables.CLAUDE_CONFIG_DIR =
-    config.home-manager.users.${user.name}.programs.claude-code.configDir;
+  imports = [
+    ./claude.nix
+    ./codex.nix
+  ];
 
   firefox.extraExtensions = {
     "{d0210f13-a970-4f1e-8322-0f76ec80adde}" = {
