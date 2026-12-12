@@ -33,6 +33,10 @@ lib.mkMerge [
         zoxideInit = pkgs.runCommand "zoxide-init.fish" { } ''
           ${zoxideExe} init fish --no-cmd > "$out"
         '';
+        # The hook calls direnv by its store path, so unlike zoxide it needs no runtime check.
+        direnvHook = pkgs.runCommand "direnv-hook.fish" { } ''
+          ${lib.getExe config.programs.direnv.package} hook fish > "$out"
+        '';
       in
       {
         xdg.configFile = {
@@ -41,6 +45,7 @@ lib.mkMerge [
             recursive = true;
           };
           "fish/fish_variables".source = fishVariables;
+          "fish/direnv-hook.fish".source = direnvHook;
           "fish/zoxide-init.fish".text = ''
             # zoxide reads these options at init time. A Fish function can override the init command itself.
             # -ef follows profile symlinks, so a separate binary earlier on PATH (e.g. in $CARGO_HOME/bin) generates its own hook.
