@@ -1,5 +1,5 @@
 function load_direnv
-    path filter -q -f "$PWD/.envrc" "$PWD/../.envrc"
+    test -f .envrc; or test -f ../.envrc
     or return
 
     __load_direnv_hook
