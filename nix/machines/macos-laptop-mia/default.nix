@@ -22,5 +22,12 @@
     ../../modules/xcode.nix
   ];
 
+  firefox.extraExtensions = {
+    "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}" = {
+      slug = "refined-github-";
+      allowInPrivate = false;
+    };
+  };
+
   system.stateVersion = 7;
 }
