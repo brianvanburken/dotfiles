@@ -52,6 +52,7 @@ let
             ini
             javascript
             json
+            kotlin
             nix
             python
             ruby
