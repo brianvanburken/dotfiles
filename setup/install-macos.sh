@@ -93,15 +93,6 @@ if (( ! ${SUPPORTED_MACOS_VERSIONS[(Ie)$OS_MAJOR_VERSION]} )); then
     exit 1
 fi
 
-if [[ ! -d "$(xcode-select -p)" ]]; then
-    action "Installing command line tools (without XCode)"
-    xcode-select --install
-    ok "Installing command line tools done. Rerun this script to install everything else."
-    exit 0
-else
-    ok "Command line tools are installed."
-fi
-
 # Get sudo credentials
 cached_sudo
 
@@ -110,9 +101,21 @@ mkdir -p "${DEV_DIR}/personal"
 mkdir -p "${DEV_DIR}/oss"
 mkdir -p "${DEV_DIR}/work"
 
+if [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then
+    action "Installing Nix"
+    # The installer calls sudo itself
+    cached_sudo
+    curl -fsSL https://install.determinate.systems/nix | sh -s -- install --no-confirm
+    ok "Nix installed"
+else
+    ok "Nix binary found."
+fi
+source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+
 if [ ! -d "$DOT_DIR" ]; then
     action "Cloning configurations"
-    git clone "https://github.com/${DOT_REPO}.git" "$DOT_DIR"
+    # /usr/bin/git needs the Xcode command line tools
+    nix run nixpkgs#git -- clone "https://github.com/${DOT_REPO}.git" "$DOT_DIR"
     ok "Created configurations directory at ${DOT_DIR}"
 else
     ok "Dotfiles already present"
@@ -218,17 +221,6 @@ fi
 # Git signs with the agent's key, which loads from the keychain at login.
 # Asks for the passphrase only when the keychain lacks it.
 /usr/bin/ssh-add --apple-use-keychain "$ssh_key" || warning "Could not add the key to the SSH agent"
-
-if [[ ! -x /nix/var/nix/profiles/default/bin/nix ]]; then
-    action "Installing Nix"
-    # The installer calls sudo itself
-    cached_sudo
-    curl -fsSL https://install.determinate.systems/nix | sh -s -- install --no-confirm
-    ok "Nix installed"
-else
-    ok "Nix binary found."
-fi
-source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
 action "Activating the nix-darwin configuration"
 system_path="$(nix build --no-link --print-out-paths "${DOT_DIR}#darwinConfigurations.${machine_hostname}.config.system.build.toplevel")"

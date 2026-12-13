@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgs,
   user,
   ...
 }:
@@ -39,7 +40,9 @@
 
   # Read by every brew run, so these also apply during activation, which runs under sudo
   # without the shell's variables. Without XDG_CONFIG_HOME, brew falls back to ~/.homebrew.
+  # Without the Xcode command line tools, brew would install its own git, which cleanup then zaps.
   environment.etc."homebrew/brew.env".text = ''
+    HOMEBREW_GIT_PATH=${lib.getExe pkgs.git}
     HOMEBREW_NO_ANALYTICS=1
     HOMEBREW_NO_AUTO_UPDATE=1
     HOMEBREW_NO_EMOJI=1
