@@ -20,12 +20,9 @@
       programs.claude-code = {
         enable = true;
         configDir = "${config.xdg.configHome}/claude";
-        context = ./claude/CLAUDE.md;
+        context = ./agents/AGENTS.md;
         plugins.mattpocock-skills = inputs.mattpocock-skills;
-        skills = {
-          yt-dlp = ./claude/skills/yt-dlp/SKILL.md;
-          rust-skills = "${inputs.rust-skills}";
-        };
+        skills = import ./agents/skills.nix { inherit inputs; };
       };
 
       home.file."${config.programs.claude-code.configDir}/statusline-command.sh".source =
