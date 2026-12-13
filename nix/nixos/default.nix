@@ -17,7 +17,7 @@
     # Keeps activation from creating ~/.nix-profile and ~/.nix-defexpr, as on macOS
     use-xdg-base-directories = true;
   };
-  # Each old generation keeps a full copy of Plasma on disk
+  # Old generations keep their packages on disk until collected
   nix.gc = {
     automatic = true;
     options = "--delete-older-than 14d";
