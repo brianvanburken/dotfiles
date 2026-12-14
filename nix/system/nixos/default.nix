@@ -24,6 +24,9 @@
   };
   nix.optimise.automatic = true;
 
+  # Electron apps and Spotify skip XWayland, so text stays sharp when scaled
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   time.timeZone = "Europe/Amsterdam";
 
   users.users.${user.name} = {
