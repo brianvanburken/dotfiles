@@ -262,6 +262,11 @@ layout {
     }
 }
 
+// dux-shell writes its theme colors here, for the focus ring, border, shadow and tabs.
+// Placed after layout so they replace the colors above; optional, as the file only
+// exists once dux-shell has started.
+include optional=true "dms/colors.kdl"
+
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
     // skip-at-startup
