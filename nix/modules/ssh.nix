@@ -31,8 +31,8 @@ lib.mkMerge [
       }
     else
       {
-        # Git signs with the agent's first key
-        programs.ssh.startAgent = true;
+        # Git signs with the agent's first key; niri.nix replaces it with GNOME Keyring's agent
+        programs.ssh.startAgent = lib.mkDefault true;
       }
   )
 ]
