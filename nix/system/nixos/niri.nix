@@ -40,6 +40,10 @@
 
   home-manager.users.${user.name} = {
     xdg.configFile."niri/config.kdl".source = ./niri.kdl;
+    # dux-shell lays files in config.d over the settings.json its settings window writes
+    xdg.configFile."dms/config.d/nix.json".text = builtins.toJSON {
+      weatherEnabled = false;
+    };
 
     # Warmest at night; Amsterdam, for the sunset and sunrise times
     services.wlsunset = {
