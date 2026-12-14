@@ -23,14 +23,14 @@ let
 in
 python3Packages.buildPythonApplication rec {
   pname = "openexpress";
-  version = "0.17.2";
+  version = "0.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "TomaszBojanowski";
     repo = "openExpress";
     tag = "v${version}";
-    hash = "sha256-RgNs6KKMB+pdJHlrQujG+kAS7Ep7XiVO1UA1+Z1uFfA=";
+    hash = "sha256-KtnY0zv0G56IK5/181Ftfz/bOGLXl4x2B/qq3zeAp64=";
   };
 
   # find_library can't search the store
