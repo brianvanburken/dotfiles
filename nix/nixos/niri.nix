@@ -8,6 +8,12 @@
 {
   programs.niri.enable = true;
   programs.dux-shell.enable = true;
+  systemd.user.services.dms.environment = {
+    # Its QML files sit in the read-only Nix store, so watching them for edits is wasted
+    DMS_DISABLE_HOT_RELOAD = "1";
+    # Drops the shadows under the bar, popouts and modals; each is drawn into its own offscreen texture
+    DMS_DISABLE_LAYER = "1";
+  };
   # Lists the keys in ~/.ssh, so git signs with the first; it offers to keep the
   # passphrase in the keyring that login unlocks, so no ssh-add after each boot
   services.gnome.gcr-ssh-agent.enable = true;
