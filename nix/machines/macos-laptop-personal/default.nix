@@ -1,7 +1,6 @@
 {
   imports = [
     ../../darwin
-    ../../modules/aube.nix
     ../../modules/backblaze.nix
     ../../modules/calibre.nix
     ../../modules/claude-desktop.nix
