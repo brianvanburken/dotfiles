@@ -2,21 +2,14 @@
   asPrimaryUser,
   isDarwin,
   lib,
-  user,
   ...
 }:
 
 lib.optionalAttrs isDarwin {
   homebrew.casks = [ "tinycast" ];
 
-  # Reads and writes ~/.config/tinycast/settings.json
-  system.defaults.CustomUserPreferences."com.abueammar.tinycast".settingsFileEnabled = true;
-  # Tinycast writes its own settings
-  home-manager.users.${user.name} =
-    { config, ... }:
-    {
-      xdg.configFile.tinycast.source = config.lib.dotfiles.mkCheckoutSymlink ./tinycast;
-    };
+  # Settings come from iCloud, shared with Tinycast on iOS
+  system.defaults.CustomUserPreferences."com.abueammar.tinycast".iCloudSyncEnabled = true;
 
   # Frees Cmd-Space for Tinycast from the next login. Merged into the dict, so other shortcuts keep their settings.
   system.activationScripts.postActivation.text = ''
