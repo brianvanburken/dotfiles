@@ -151,7 +151,7 @@ ok "Permissions for ssh directory are secure"
 readonly ssh_key="${HOME}/.ssh/id_ed25519"
 if [[ ! -f "$ssh_key" ]]; then
     action "Generating an SSH key for this machine"
-    input "Choose a passphrase for the key, ssh-add asks for it once per boot"
+    input "Choose a passphrase for the key"
     ssh-keygen -t ed25519 -C "$machine_hostname" -f "$ssh_key"
     ok "Generated ${ssh_key}"
 else
@@ -209,7 +209,11 @@ git -C "$DOT_DIR" remote set-url origin "git@github.com:${DOT_REPO}.git"
 
 ok "Your NixOS machine is configured!"
 notice "Reboot to start the new configuration."
-# Git signs with the agent's first key, and the agent starts empty
-notice "After each boot, run ssh-add once so git can sign commits."
+# Only ssh-agent starts empty; GNOME Keyring's agent loads the key itself
+starts_ssh_agent="$(nix eval "${DOT_DIR}#nixosConfigurations.${machine_hostname}.config.programs.ssh.startAgent")"
+if [[ "$starts_ssh_agent" == "true" ]]; then
+    # Git signs with the agent's first key
+    notice "After each boot, run ssh-add once so git can sign commits."
+fi
 
 exit 0
