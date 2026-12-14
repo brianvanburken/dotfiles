@@ -43,6 +43,8 @@
     # dux-shell lays files in config.d over the settings.json its settings window writes
     xdg.configFile."dms/config.d/nix.json".text = builtins.toJSON {
       weatherEnabled = false;
+      # Fewer animations for the VM's virtual GPU to draw
+      reduceMotion = true;
     };
 
     # Warmest at night; Amsterdam, for the sunset and sunrise times
