@@ -5,6 +5,7 @@
   environment.systemPackages = with pkgs; [
     fd
     gh
+    htop
     jq
   ];
 }
