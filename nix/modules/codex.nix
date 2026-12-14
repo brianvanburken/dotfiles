@@ -17,6 +17,8 @@ let
   );
 in
 {
+  imports = [ ./python.nix ];
+
   home-manager.users.${user.name}.programs.codex = {
     enable = true;
     # Codex writes its own settings, such as trusted projects

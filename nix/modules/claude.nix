@@ -7,6 +7,8 @@
 }:
 
 {
+  imports = [ ./python.nix ];
+
   allowedUnfreePackageNames = [ "claude-code" ];
   # The statusline reads Claude Code's JSON with jq
   environment.systemPackages = [ pkgs.jq ];
