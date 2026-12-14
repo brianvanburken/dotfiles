@@ -7,6 +7,7 @@
 
 {
   programs.niri.enable = true;
+  programs.dux-shell.enable = true;
   # Lists the keys in ~/.ssh, so git signs with the first; it offers to keep the
   # passphrase in the keyring that login unlocks, so no ssh-add after each boot
   services.gnome.gcr-ssh-agent.enable = true;
@@ -22,8 +23,6 @@
 
   # Plasma turned this on; niri doesn't
   services.pipewire.enable = true;
-  # Without it, swaylock can't check the password and never unlocks
-  security.pam.services.swaylock = { };
 
   environment.systemPackages = with pkgs; [
     # niri starts it when an X11 app opens
@@ -36,23 +35,6 @@
   home-manager.users.${user.name} = {
     xdg.configFile."niri/config.kdl".source = ./niri.kdl;
 
-    # Started by spawn-at-startup in niri.kdl
-    programs.waybar = {
-      enable = true;
-      settings.main = {
-        modules-left = [ "niri/workspaces" ];
-        modules-center = [ "clock" ];
-        modules-right = [
-          "tray"
-          "pulseaudio"
-          "network"
-          "battery"
-        ];
-      };
-    };
-    programs.fuzzel.enable = true;
-    programs.swaylock.enable = true;
-    services.mako.enable = true;
     # Warmest at night; Amsterdam, for the sunset and sunrise times
     services.wlsunset = {
       enable = true;
