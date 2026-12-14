@@ -3,6 +3,7 @@
 {
   imports = [
     ../../system/nixos
+    ../../system/nixos/niri.nix
     ../../modules/claude.nix
     ../../modules/cli-tools.nix
     ../../modules/codex.nix
@@ -18,6 +19,10 @@
     # Written by setup/install-nixos.sh
     ./hardware-configuration.nix
   ];
+
+  # Ghostty isn't used here: it needs OpenGL 4.3, more than the VM's GPU offers.
+  # foot draws on the CPU; open it from fuzzel.
+  environment.systemPackages = [ pkgs.foot ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
