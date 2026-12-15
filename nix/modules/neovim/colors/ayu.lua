@@ -1,4 +1,5 @@
--- Ayu palette and highlight mappings adapted from Shatur/neovim-ayu.
+-- Ayu palette and highlight mappings adapted from https://github.com/Shatur/neovim-ayu
+-- Copy only the groups this configuration uses; loading the plugin slows startup.
 local colors = vim.o.background == "light" and {
     accent = "#FFAA33",
     bg = "#F8F9FA",
