@@ -7,7 +7,10 @@
 }:
 
 {
-  imports = [ ./python.nix ];
+  imports = [
+    ./python.nix
+    ./strings.nix
+  ];
 
   allowedUnfreePackageNames = [ "claude-code" ];
   # The statusline reads Claude Code's JSON with jq

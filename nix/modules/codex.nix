@@ -17,7 +17,10 @@ let
   );
 in
 {
-  imports = [ ./python.nix ];
+  imports = [
+    ./python.nix
+    ./strings.nix
+  ];
 
   home-manager.users.${user.name}.programs.codex = {
     enable = true;
