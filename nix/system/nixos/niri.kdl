@@ -320,6 +320,13 @@ window-rule {
     open-floating true
 }
 
+// Dim the windows without the focus ring. niri can't darken a window,
+// so this lets the dark background show through instead.
+window-rule {
+    match is-active=false
+    opacity 0.85
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
