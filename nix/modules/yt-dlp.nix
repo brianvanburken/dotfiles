@@ -14,7 +14,7 @@
       embed-thumbnail = true;
       extractor-args = ''"youtube:player-client=default,-tv_simply;player_js_variant=tv;formats=dashy"'';
       format = ''"bv*+ba/b"'';
-      format-sort = "res:1440";
+      format-sort = "res:1440,vcodec:vp9";
       ignore-errors = true;
       no-playlist = true;
       output = ''"%(channel)s/%(title).100B [%(id).50B].%(ext)s"'';
