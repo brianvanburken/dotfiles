@@ -320,11 +320,15 @@ window-rule {
     open-floating true
 }
 
-// Dim the windows without the focus ring. niri can't darken a window,
-// so this lets the dark background show through instead.
+// Dim everything around the focused window. niri can't darken a window, but it draws
+// the focused one with its ring above the rest, so a screen-wide dark ring shades them.
+// A window rule, so the theme colors dux-shell includes for the ring don't replace it.
 window-rule {
-    match is-active=false
-    opacity 0.85
+    focus-ring {
+        width 3000
+        active-color "#0000004d"
+        inactive-color "#0000004d"
+    }
 }
 
 // Example: block out two password managers from screen capture.
