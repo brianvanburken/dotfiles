@@ -2,6 +2,7 @@
   imports = [
     ../../darwin
     ../../modules/backblaze.nix
+    ../../modules/brother-printer.nix
     ../../modules/calibre.nix
     ../../modules/claude-desktop.nix
     ../../modules/claude.nix
