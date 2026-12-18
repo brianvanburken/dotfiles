@@ -23,13 +23,19 @@ lib.optionalAttrs isDarwin (
     {
       homebrew.casks = [ "iina" ];
 
-      # IINA has no preference for subtitle scale, so pass it to mpv directly
+      # IINA has no preferences for these, so pass them to mpv directly
       system.defaults.CustomUserPreferences."com.colliderli.iina" = {
         enableAdvancedSettings = true;
         userOptions = [
           [
             "sub-scale"
             "0.5"
+          ]
+          # YouTube throttles open-ended HTTP requests below playback speed, but not ranges of
+          # this size (yt-dlp's own chunk size)
+          [
+            "stream-lavf-o"
+            "request_size=10485760"
           ]
         ];
       };
