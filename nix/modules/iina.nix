@@ -3,6 +3,7 @@
   config,
   isDarwin,
   lib,
+  options,
   user,
   ...
 }:
@@ -17,29 +18,40 @@ let
   # Replaces the config's whole youtube entry, so keep in sync with yt-dlp.nix.
   ytdlRawOptions = "--extractor-args youtube:player-client=default,-tv_simply;player_js_variant=tv";
 in
-lib.optionalAttrs isDarwin {
-  homebrew.casks = [ "iina" ];
+lib.optionalAttrs isDarwin (
+  lib.mkMerge [
+    {
+      homebrew.casks = [ "iina" ];
 
-  # IINA has no preference for subtitle scale, so pass it to mpv directly
-  system.defaults.CustomUserPreferences."com.colliderli.iina" = {
-    enableAdvancedSettings = true;
-    userOptions = [
-      [
-        "sub-scale"
-        "0.5"
-      ]
-    ];
-  };
+      # IINA has no preference for subtitle scale, so pass it to mpv directly
+      system.defaults.CustomUserPreferences."com.colliderli.iina" = {
+        enableAdvancedSettings = true;
+        userOptions = [
+          [
+            "sub-scale"
+            "0.5"
+          ]
+        ];
+      };
 
-  # The Online Media plugin plays URLs, by default with a yt-dlp it downloads itself.
-  # Ours has deno built in (leave the plugin's JS runtime empty: it passes a bare path, which yt-dlp rejects)
-  # and reads ~/.config/yt-dlp/config. Merged into the plist, so other plugin settings stay.
-  # Quit IINA before switching after a change here, or it overwrites the change with its in-memory settings.
-  # Needs Full Disk Access for IINA (manual): without it macOS blocks the Firefox cookies,
-  # and YouTube answers many videos with a bot check.
-  system.activationScripts.postActivation.text = ''
-    ${asPrimaryUser} mkdir -p ${lib.escapeShellArg pluginPreferencesDirectory}
-    ${asPrimaryUser} defaults write ${ytdlPluginPreferences} ytdl_path -string ${lib.escapeShellArg ytdlp}
-    ${asPrimaryUser} defaults write ${ytdlPluginPreferences} raw_options -string ${lib.escapeShellArg ytdlRawOptions}
-  '';
-}
+      # The Online Media plugin plays URLs, by default with a yt-dlp it downloads itself.
+      # Ours has deno built in (leave the plugin's JS runtime empty: it passes a bare path, which yt-dlp rejects)
+      # and reads ~/.config/yt-dlp/config. Merged into the plist, so other plugin settings stay.
+      # Quit IINA before switching after a change here, or it overwrites the change with its in-memory settings.
+      # Needs Full Disk Access for IINA (manual): without it macOS blocks the Firefox cookies,
+      # and YouTube answers many videos with a bot check.
+      system.activationScripts.postActivation.text = ''
+        ${asPrimaryUser} mkdir -p ${lib.escapeShellArg pluginPreferencesDirectory}
+        ${asPrimaryUser} defaults write ${ytdlPluginPreferences} ytdl_path -string ${lib.escapeShellArg ytdlp}
+        ${asPrimaryUser} defaults write ${ytdlPluginPreferences} raw_options -string ${lib.escapeShellArg ytdlRawOptions}
+      '';
+    }
+    # Only on machines with ./firefox.nix
+    (lib.optionalAttrs (options ? firefox) {
+      firefox.extraExtensions."open_in_iina_firefox@iina.io" = {
+        slug = "open-in-iina-x";
+        allowInPrivate = false;
+      };
+    })
+  ]
+)
