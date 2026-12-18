@@ -57,7 +57,7 @@
             inherit inputs;
             # For modules that set macOS- or NixOS-only options; pkgs can't decide which options exist
             isDarwin = true;
-            user.name = "brian.vanburken";
+            user.name = "brianvanburken";
           };
           modules = [
             ./nix/machines/${hostName}
