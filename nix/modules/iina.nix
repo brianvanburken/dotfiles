@@ -44,6 +44,8 @@ lib.optionalAttrs isDarwin (
         ${asPrimaryUser} mkdir -p ${lib.escapeShellArg pluginPreferencesDirectory}
         ${asPrimaryUser} defaults write ${ytdlPluginPreferences} ytdl_path -string ${lib.escapeShellArg ytdlp}
         ${asPrimaryUser} defaults write ${ytdlPluginPreferences} raw_options -string ${lib.escapeShellArg ytdlRawOptions}
+        ${asPrimaryUser} defaults write ${ytdlPluginPreferences} video_quality -string use_max
+        ${asPrimaryUser} defaults write ${ytdlPluginPreferences} max_video_height -int 1080
       '';
     }
     # Only on machines with ./firefox.nix
