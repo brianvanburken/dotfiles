@@ -7,6 +7,7 @@
     ../../modules/claude.nix
     ../../modules/cli-tools.nix
     ../../modules/direnv.nix
+    ../../modules/figma.nix
     ../../modules/firefox.nix
     ../../modules/fish.nix
     ../../modules/flux.nix
@@ -14,8 +15,10 @@
     ../../modules/git.nix
     ../../modules/gitleaks.nix
     ../../modules/neovim.nix
+    ../../modules/notion.nix
     ../../modules/obsidian.nix
     ../../modules/ripgrep.nix
+    ../../modules/slack.nix
     ../../modules/ssh.nix
     ../../modules/tailscale.nix
     ../../modules/tinycast.nix
