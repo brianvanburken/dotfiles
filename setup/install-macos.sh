@@ -222,6 +222,18 @@ fi
 # Asks for the passphrase only when the keychain lacks it.
 /usr/bin/ssh-add --apple-use-keychain "$ssh_key" || warning "Could not add the key to the SSH agent"
 
+# During the switch, mas hangs without an App Store sign-in and fails to get apps
+# that the Apple Account never got, so get them in the App Store first
+mas_apps_json="$(nix eval --json "${DOT_DIR}#darwinConfigurations.${machine_hostname}.config.homebrew.masApps")"
+for app_name app_id in ${(f)"$(jq -r 'to_entries[] | .key, .value' <<< "$mas_apps_json")"}; do
+    until [[ -d "/Applications/${app_name}.app" ]]; do
+        input "Sign in to the App Store, get ${app_name} and press <ENTER> once it is installed"
+        open "macappstores://apps.apple.com/app/id${app_id}"
+        read -r
+    done
+    ok "${app_name} is installed"
+done
+
 action "Activating the nix-darwin configuration"
 system_path="$(nix build --no-link --print-out-paths "${DOT_DIR}#darwinConfigurations.${machine_hostname}.config.system.build.toplevel")"
 # nix-darwin refuses to replace /etc files it doesn't know, such as those the Nix installer edits

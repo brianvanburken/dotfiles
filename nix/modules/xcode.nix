@@ -6,7 +6,7 @@
 }:
 
 lib.optionalAttrs isDarwin {
-  # mas installs only after signing in to the App Store app
+  # setup/install-macos.sh has it gotten in the App Store first, mas then keeps it updated
   homebrew.masApps.Xcode = 497799835;
 
   # Kotlin/Native builds run xcodebuild, which the command line tools lack.
