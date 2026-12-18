@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgsUnstable,
   user,
   ...
 }:
@@ -24,6 +25,8 @@ in
 
   home-manager.users.${user.name}.programs.codex = {
     enable = true;
+    # New models need a new Codex
+    package = pkgsUnstable.codex;
     # Codex writes its own settings, such as trusted projects
     mutableSettings = true;
     # Mirrors the Claude Code statusline

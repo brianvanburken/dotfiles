@@ -2,6 +2,7 @@
   config,
   inputs,
   pkgs,
+  pkgsUnstable,
   user,
   ...
 }:
@@ -24,6 +25,8 @@
     {
       programs.claude-code = {
         enable = true;
+        # New models need a new Claude Code
+        package = pkgsUnstable.claude-code;
         configDir = "${config.xdg.configHome}/claude";
         context = ./agents/AGENTS.md;
         plugins.mattpocock-skills = inputs.mattpocock-skills;
