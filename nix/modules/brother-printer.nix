@@ -12,41 +12,28 @@ let
   # No serial number, so any HL-1110 on USB matches
   deviceUri = "usb://Brother/HL-1110%20series";
 
-  # The native arm64 brlaser filter, taken from the Mac Printer Drivers package without its
-  # other drivers and AirPrint app. nixpkgs builds brlaser for Linux only, and Brother's
-  # own driver is Intel-only.
-  brlaser = pkgs.stdenvNoCC.mkDerivation rec {
-    pname = "brlaser-hl-1110";
-    version = "2.1.3";
-
-    src = pkgs.fetchurl {
-      url = "https://github.com/theshiver/apple-silicon-printer-drivers/releases/download/v${version}/Mac-Printer-Drivers-${version}.pkg";
-      hash = "sha256-xIoIHKRBw147oThqwgJN5MoHmhGHtsZNktu//SB78wU=";
-    };
-
-    nativeBuildInputs = [
-      pkgs.cpio
-      pkgs.xar
-    ];
-
-    unpackPhase = ''
-      xar -xf $src component.pkg/Payload
-      gunzip -c component.pkg/Payload | cpio -idm --quiet
-    '';
-
-    installPhase = ''
-      install -Dm755 Library/Printers/Gutenprint/libexec/rastertobrlaser $out/libexec/rastertobrlaser
-      install -Dm644 Library/Printers/Gutenprint/share/brlaser/ppd/brlaser-hl-1110.ppd $out/share/ppd/brlaser-hl-1110.ppd
+  # The native brlaser filter, built from source. nixpkgs marks it Linux-only, and Brother's
+  # own driver is Intel-only. Relinked against macOS's libcups, so Nix's CUPS is only needed
+  # to build it and stays out of the closure.
+  brlaser = pkgs.brlaser.overrideAttrs (old: {
+    postInstall = ''
+      ppdc -I ${pkgs.cups}/share/cups/ppdc -d ppd $out/share/cups/drv/brlaser.drv
+      install -Dm644 ppd/br1110.ppd $out/share/ppd/brlaser-hl-1110.ppd
       substituteInPlace $out/share/ppd/brlaser-hl-1110.ppd \
-        --replace-fail /Library/Printers/Gutenprint/libexec/rastertobrlaser ${filterDirectory}/rastertobrlaser
+        --replace-fail " rastertobrlaser" " ${filterDirectory}/rastertobrlaser"
+      install_name_tool -change ${lib.getLib pkgs.cups}/lib/libcups.2.dylib /usr/lib/libcups.2.dylib \
+        $out/lib/cups/filter/rastertobrlaser
     '';
-  };
+    meta = old.meta // {
+      platforms = lib.platforms.darwin;
+    };
+  });
 in
 lib.optionalAttrs isDarwin {
   # CUPS refuses a filter that isn't owned by root
   system.activationScripts.postActivation.text = ''
     install -d -o root -g wheel -m 755 ${filterDirectory}
-    install -o root -g wheel -m 755 ${brlaser}/libexec/rastertobrlaser ${filterDirectory}/rastertobrlaser
+    install -o root -g wheel -m 755 ${brlaser}/lib/cups/filter/rastertobrlaser ${filterDirectory}/rastertobrlaser
 
     # Only when the queue is missing or uses another driver, so settings from Printers & Scanners stay
     if ! grep -qs ${filterDirectory} /etc/cups/ppd/${queueName}.ppd; then
