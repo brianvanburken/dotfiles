@@ -1,5 +1,22 @@
-{ isDarwin, lib, ... }:
+{
+  asPrimaryUser,
+  config,
+  isDarwin,
+  lib,
+  user,
+  ...
+}:
 
+let
+  homeDirectory = config.users.users.${user.name}.home;
+  pluginPreferencesDirectory = "${homeDirectory}/Library/Application Support/com.colliderli.iina/plugins/.preferences";
+  ytdlPluginPreferences = lib.escapeShellArg "${pluginPreferencesDirectory}/io.iina.ytdl.plist";
+  # A path that survives yt-dlp updates, since a running IINA writes its own copy of the settings back
+  ytdlp = "/etc/profiles/per-user/${user.name}/bin/yt-dlp";
+  # The config's YouTube args minus formats=dashy, whose byte-range fragments the plugin can't play.
+  # Replaces the config's whole youtube entry, so keep in sync with yt-dlp.nix.
+  ytdlRawOptions = "--extractor-args youtube:player-client=default,-tv_simply;player_js_variant=tv";
+in
 lib.optionalAttrs isDarwin {
   homebrew.casks = [ "iina" ];
 
@@ -13,4 +30,16 @@ lib.optionalAttrs isDarwin {
       ]
     ];
   };
+
+  # The Online Media plugin plays URLs, by default with a yt-dlp it downloads itself.
+  # Ours has deno built in (leave the plugin's JS runtime empty: it passes a bare path, which yt-dlp rejects)
+  # and reads ~/.config/yt-dlp/config. Merged into the plist, so other plugin settings stay.
+  # Quit IINA before switching after a change here, or it overwrites the change with its in-memory settings.
+  # Needs Full Disk Access for IINA (manual): without it macOS blocks the Firefox cookies,
+  # and YouTube answers many videos with a bot check.
+  system.activationScripts.postActivation.text = ''
+    ${asPrimaryUser} mkdir -p ${lib.escapeShellArg pluginPreferencesDirectory}
+    ${asPrimaryUser} defaults write ${ytdlPluginPreferences} ytdl_path -string ${lib.escapeShellArg ytdlp}
+    ${asPrimaryUser} defaults write ${ytdlPluginPreferences} raw_options -string ${lib.escapeShellArg ytdlRawOptions}
+  '';
 }
