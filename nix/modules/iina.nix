@@ -16,7 +16,8 @@ let
   ytdlp = "/etc/profiles/per-user/${user.name}/bin/yt-dlp";
   # The config's YouTube args minus formats=dashy, whose byte-range fragments the plugin can't play.
   # Replaces the config's whole youtube entry, so keep in sync with yt-dlp.nix.
-  ytdlRawOptions = "--extractor-args youtube:player-client=default,-tv_simply;player_js_variant=tv";
+  # The config's request sleeps protect bulk downloads but delay playback by seconds.
+  ytdlRawOptions = "--extractor-args youtube:player-client=default,-tv_simply;player_js_variant=tv --sleep-requests 0";
 in
 lib.optionalAttrs isDarwin (
   lib.mkMerge [
@@ -31,11 +32,11 @@ lib.optionalAttrs isDarwin (
             "sub-scale"
             "0.5"
           ]
-          # YouTube throttles open-ended HTTP requests below playback speed, but not ranges of
-          # this size (yt-dlp's own chunk size)
+          # YouTube throttles open-ended HTTP requests below playback speed, but not ranged ones.
+          # IINA can't open a file smaller than the range, which silenced short videos' audio.
           [
             "stream-lavf-o"
-            "request_size=10485760"
+            "request_size=1048576"
           ]
         ];
       };
