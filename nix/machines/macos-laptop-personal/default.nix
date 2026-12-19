@@ -22,6 +22,7 @@
     ../../modules/libreoffice.nix
     ../../modules/neovim.nix
     ../../modules/obsidian.nix
+    ../../modules/openhaze.nix
     ../../modules/proton-mail.nix
     ../../modules/proton-pass.nix
     ../../modules/proton-vpn.nix
