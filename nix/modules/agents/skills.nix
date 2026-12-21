@@ -1,6 +1,6 @@
 { inputs }:
 
 {
-  yt-dlp = ./skills/yt-dlp/SKILL.md;
+  yt-dlp = ./skills/yt-dlp;
   rust-skills = "${inputs.rust-skills}";
 }

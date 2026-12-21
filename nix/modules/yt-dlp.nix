@@ -10,8 +10,6 @@
       add-metadata = true;
       concurrent-fragments = 8;
       cookies-from-browser = "firefox";
-      embed-subs = true;
-      embed-thumbnail = true;
       extractor-args = ''"youtube:player-client=default,-tv_simply;player_js_variant=tv;formats=dashy"'';
       format = ''"bv*+ba/b"'';
       format-sort = "res:1440,vcodec:vp9";
