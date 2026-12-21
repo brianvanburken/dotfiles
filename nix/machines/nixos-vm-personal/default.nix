@@ -1,6 +1,7 @@
 {
   imports = [
     ../../system/nixos
+    ../../system/nixos/plasma.nix
     ../../modules/claude.nix
     ../../modules/cli-tools.nix
     ../../modules/codex.nix
