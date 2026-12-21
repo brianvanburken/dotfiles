@@ -12,7 +12,7 @@ in
 {
   imports = [
     inputs.home-manager.darwinModules.home-manager
-    ../../shared
+    ../shared
     ./homebrew.nix
     ./macos.nix
   ];

@@ -23,6 +23,6 @@ On NixOS:
 ## Layout
 
 - `nix/machines/<os>-<form>-<purpose>/`: one machine, named after its hostname. `macos-` machines build with nix-darwin, `nixos-` machines with NixOS. Each imports its base, then the modules it wants.
-- `nix/system/darwin`, `nix/system/nixos`, `nix/shared`: the base every Mac, every NixOS machine, or both get: Nix, the user, Home Manager, and on Macs Homebrew and macOS settings.
+- `nix/system/darwin`, `nix/system/nixos`, `nix/system/shared`: the base every Mac, every NixOS machine, or both get: Nix, the user, Home Manager, and on Macs Homebrew and macOS settings.
 - `nix/modules`: one app or tool per file, with its packages and Home Manager config together, like `git.nix`. A module works on both systems where the app exists; Mac-only apps do nothing on NixOS. Config that stays a file, like Lua or fish, sits next to its module in a directory of the same name.
 - `nix/packages`: packages that nixpkgs lacks.

@@ -6,7 +6,7 @@ set -o pipefail
 # Location where to store code
 readonly DEV_DIR="${HOME}/Developer"
 
-# Location where to store configurations. Fixed, because nix/shared/home.nix
+# Location where to store configurations. Fixed, because nix/system/shared/home.nix
 # links app-written configs to this checkout.
 readonly DOT_DIR="${DEV_DIR}/personal/dotfiles"
 

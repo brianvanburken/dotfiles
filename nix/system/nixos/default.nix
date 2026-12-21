@@ -3,7 +3,7 @@
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
-    ../../shared
+    ../shared
   ];
 
   boot.loader.systemd-boot.enable = true;

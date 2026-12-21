@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  repository = ../..;
+  repository = ../../..;
   checkout = "${config.home.homeDirectory}/Developer/personal/dotfiles";
 
   # Links to the same path in the checkout, where apps can write, unlike the store
