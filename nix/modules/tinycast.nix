@@ -8,8 +8,12 @@
 lib.optionalAttrs isDarwin {
   homebrew.casks = [ "tinycast" ];
 
-  # Settings come from iCloud, shared with Tinycast on iOS
-  system.defaults.CustomUserPreferences."com.abueammar.tinycast".iCloudSyncEnabled = true;
+  system.defaults.CustomUserPreferences."com.abueammar.tinycast" = {
+    # All settings come from iCloud, shared between Macs
+    iCloudSyncEnabled = true;
+    # No ~/.config/tinycast/settings.json, iCloud is the only source of settings
+    settingsFileEnabled = false;
+  };
 
   # Frees Cmd-Space for Tinycast from the next login. Merged into the dict, so other shortcuts keep their settings.
   system.activationScripts.postActivation.text = ''
