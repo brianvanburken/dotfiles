@@ -15,12 +15,13 @@ The user's yt-dlp config (`~/.config/yt-dlp/config`) sets the output path (`--pa
    `yt-dlp --skip-download --print "%(language)s %(id)s" "<url>"`
    - If the language is `en`, `nl` or a variant (`en-US`, `nl-BE`), do steps 3 and 4 but skip the translation in step 5.
    - Otherwise, run `yt-dlp --list-subs "<url>"`:
-     - If it lists `en-orig`, YouTube has an English dub. Download it with `yt-dlp --skip-download --write-auto-subs --sub-langs en-orig --convert-subs srt "<url>"`, then skip to step 6 and report the `.en-orig.srt` file.
+     - If it lists `en-orig`, YouTube has an English dub. Download it with `yt-dlp --skip-download --write-auto-subs --sub-langs en-orig --sub-format srt/best --convert-subs srt "<url>"`, trim it as in step 4, then skip to step 6 and report the `.en-orig.srt` file.
      - If the language is `NA`, pick the non-English, non-Dutch track that is clearly the original (YouTube marks it `<lang>-orig`). If none, ask the user.
 3. Download only that subtitle as SRT:
-   `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "<lang>-orig,<lang>" --convert-subs srt "<url>"`
-4. Find it: `find <--path from the config> -name "*\[<id>\]*.srt"`. Prefer the manual `<lang>` file over `<lang>-orig`.
-5. Translate it to English yourself. YouTube auto-captions repeat each line in consecutive cues, so translate each unique line once with `srt_lines.py` from this skill's directory, working in a new directory from `mktemp -d`:
+   `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "<lang>-orig,<lang>" --sub-format srt/best --convert-subs srt "<url>"`
+   YouTube's own SRT lists each caption line once; converting its default VTT instead repeats every line in rolling two-line cues.
+4. Find it: `find <--path from the config> -name "*\[<id>\]*.srt"`. Prefer the manual `<lang>` file over `<lang>-orig`. YouTube times each auto-caption line to overlap the next, so players stack them; make it show one line at a time with `python3 -I <skill dir>/srt_lines.py trim "<srt>"`. `srt_lines.py` is in this skill's directory.
+5. Translate it to English yourself, translating each unique line once, working in a new directory from `mktemp -d`:
    1. `python3 -I <skill dir>/srt_lines.py extract "<srt>" > <tmp>/source.txt`
    2. Write `<tmp>/target.txt` with the English translation of `source.txt`, one line per line, same line count. Lines are caption fragments; shift words between neighbouring lines so each reads naturally. For long files, write it in chunks of ~200 lines and append.
    3. `python3 -I <skill dir>/srt_lines.py apply "<srt>" <tmp>/source.txt <tmp>/target.txt "<same name without .<lang>.srt>.en-translated.srt"`. It keeps cue numbers and timestamps as they are and stops if a line has no translation.
