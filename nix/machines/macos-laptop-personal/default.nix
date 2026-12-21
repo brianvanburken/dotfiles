@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../darwin
+    ../../system/darwin
     ../../modules/backblaze.nix
     ../../modules/brother-printer.nix
     ../../modules/calibre.nix

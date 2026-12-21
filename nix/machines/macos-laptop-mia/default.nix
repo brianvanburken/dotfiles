@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../darwin
+    ../../system/darwin
     ../../modules/1password.nix
     ../../modules/android-studio.nix
     ../../modules/claude-desktop.nix

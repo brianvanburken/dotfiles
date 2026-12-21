@@ -2,7 +2,7 @@
 # Usage: fish fish-variables.fish <home directory>
 # EDITOR, VISUAL, XDG_CONFIG_DIRS, XDG_DATA_DIRS, CLAUDE_CONFIG_DIR and CODEX_HOME
 # come from the system configuration instead, set by the modules that need them.
-# Homebrew's PATH and HOMEBREW_* settings live in nix/darwin/homebrew.nix.
+# Homebrew's PATH and HOMEBREW_* settings live in nix/system/darwin/homebrew.nix.
 set -l home $argv[1]
 
 # Block ads and other analytics
