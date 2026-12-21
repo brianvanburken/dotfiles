@@ -20,11 +20,6 @@ let
       slug = "auto-tab-discard";
       allowInPrivate = false;
     };
-    # Fakes canvas and WebGL readouts, so sites still render but can't fingerprint them
-    "CanvasBlocker@kkapsner.de" = {
-      slug = "canvasblocker";
-      allowInPrivate = true;
-    };
   }
   // extraExtensions;
   forceInstallFromAddonsMozillaOrg =
