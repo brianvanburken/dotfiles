@@ -17,7 +17,6 @@
       no-playlist = true;
       output = ''"%(channel)s/%(title).100B [%(id).50B].%(ext)s"'';
       path = "~/Downloads/Videos/";
-      restrict-filenames = true;
       retry-sleep = [
         "exp=1:30"
         "fragment:exp=1:30"
