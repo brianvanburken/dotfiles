@@ -34,9 +34,11 @@ lib.optionalAttrs isDarwin (
           ]
           # YouTube throttles open-ended HTTP requests below playback speed, but not ranged ones.
           # IINA can't open a file smaller than the range, which silenced short videos' audio.
+          # YouTube answers 403 until a few seconds after extraction (yt-dlp's available_at),
+          # which the Online Media plugin ignores, so retry 403s with backoff (0, 1, 3, 7 s).
           [
             "stream-lavf-o"
-            "request_size=1048576"
+            "request_size=1048576,reconnect=1,reconnect_on_http_error=403,reconnect_delay_max=7"
           ]
         ];
       };
