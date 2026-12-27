@@ -110,6 +110,8 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
+    gaps 4
+
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
     //   or right edge of the screen.
@@ -262,13 +264,6 @@ layout {
     }
 }
 
-// dux-shell writes these from its settings: theme colors for the focus ring, border,
-// shadow and tabs, and gaps, border width and rounded window corners.
-// Placed after layout so they replace the values above; optional, as the files only
-// exist once dux-shell has started.
-include optional=true "dms/colors.kdl"
-include optional=true "dms/layout.kdl"
-
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
     // skip-at-startup
@@ -325,7 +320,6 @@ window-rule {
 
 // Dim everything around the focused window. niri can't darken a window, but it draws
 // the focused one with its ring above the rest, so a screen-wide dark ring shades them.
-// A window rule, so the theme colors dux-shell includes for the ring don't replace it.
 window-rule {
     focus-ring {
         width 3000
@@ -346,11 +340,11 @@ window-rule {
     // block-out-from "screencast"
 }
 
-// Example: enable rounded corners for all windows.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    geometry-corner-radius 12
+window-rule {
+    geometry-corner-radius 16
     clip-to-geometry true
+    tiled-state true
+    draw-border-with-background false
 }
 
 binds {
@@ -371,8 +365,8 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
     // Like Cmd-Space for Tinycast on macOS
-    Mod+Space hotkey-overlay-title="Run an Application" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Mod+Space hotkey-overlay-title="Run an Application" { spawn "fuzzel"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
