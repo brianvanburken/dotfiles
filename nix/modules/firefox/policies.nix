@@ -20,6 +20,10 @@ let
       slug = "auto-tab-discard";
       allowInPrivate = false;
     };
+    "ATBC@EasonWong" = {
+      slug = "adaptive-tab-bar-colour";
+      allowInPrivate = false;
+    };
   }
   // extraExtensions;
   forceInstallFromAddonsMozillaOrg =
