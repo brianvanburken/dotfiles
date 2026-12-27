@@ -6,5 +6,6 @@
     fd
     gh
     jq
+    nh
   ];
 }

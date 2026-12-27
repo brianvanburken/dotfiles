@@ -14,11 +14,11 @@ On a fresh NixOS install, logged in as the user from `flake.nix`:
 
 From the repository root, on macOS:
 
-`sudo darwin-rebuild switch --flake .`
+`nh darwin switch .`
 
 On NixOS:
 
-`sudo nixos-rebuild switch --flake .`
+`nh os switch .`
 
 ## Layout
 
