@@ -24,14 +24,10 @@
   };
   nix.optimise.automatic = true;
 
-  networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
 
   users.users.${user.name} = {
     isNormalUser = true;
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
+    extraGroups = [ "wheel" ];
   };
 }
