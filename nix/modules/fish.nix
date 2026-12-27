@@ -11,9 +11,32 @@ lib.mkMerge [
     programs.fish = {
       enable = true;
       useBabelfish = true;
+      shellAbbrs = {
+        e = "nvim";
+
+        g = "git";
+        ga = "git add";
+        gam = "git commit --amend";
+        gap = "git add --patch";
+        gcm = "git commit -m";
+        gl = "git log";
+        gp = "git push";
+        gpf = "git push --force-with-lease";
+        gpl = "git pull --rebase";
+        gs = "git switch";
+        gsc = "git switch -c";
+        gsm = "git switch main 2>/dev/null || git switch master";
+        gws = "git status";
+
+        l = "eza --group-directories-first -lahg --no-user";
+        t = "eza -T -L 3";
+        mkdir = "mkdir -p";
+        "..." = "cd ../../";
+        mine = "sudo chown -R $(whoami):admin";
+      };
     };
     environment.shells = [ pkgs.fish ];
-    # Used by the abbreviations and functions in ./fish
+    # Used by the abbreviations above and the functions in ./fish
     environment.systemPackages = with pkgs; [
       eza
       zoxide
