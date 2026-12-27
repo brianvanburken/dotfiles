@@ -28,8 +28,13 @@ in
     settings.default_session.command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --cmd niri-session";
   };
 
-  # Plasma turned this on; niri doesn't
-  services.pipewire.enable = true;
+  services.pipewire = {
+    enable = true;
+    # The X11 bell starts XWayland at login even when no X11 apps are open.
+    extraConfig.pipewire."90-disable-x11-bell" = {
+      "context.properties"."module.x11.bell" = false;
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     # niri starts it when an X11 app opens
