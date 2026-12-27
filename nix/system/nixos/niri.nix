@@ -58,10 +58,12 @@ in
         modules-left = [ "niri/workspaces" ];
         modules-center = [ "clock" ];
         modules-right = [
+          "memory"
           "pulseaudio"
           "network"
           "tray"
         ];
+        memory.format = "RAM {percentage}%";
       };
     };
 
