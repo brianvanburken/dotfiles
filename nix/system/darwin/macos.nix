@@ -11,6 +11,7 @@
       AppleFontSmoothing = 1;
       ApplePressAndHoldEnabled = false;
       AppleShowAllExtensions = true;
+      AppleShowScrollBars = "WhenScrolling";
       InitialKeyRepeat = 10;
       KeyRepeat = 1;
       NSAutomaticCapitalizationEnabled = false;
