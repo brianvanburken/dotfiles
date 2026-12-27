@@ -9,6 +9,10 @@ let
 in
 {
   programs.niri.enable = true;
+  xdg.portal = {
+    config.niri.default = lib.mkForce [ "gtk" ];
+    extraPortals = lib.mkForce [ pkgs.xdg-desktop-portal-gtk ];
+  };
   security.pam.services.swaylock = { };
 
   # Lists the keys in ~/.ssh, so git signs with the first; it offers to keep the
