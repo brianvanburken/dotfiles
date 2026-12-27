@@ -28,6 +28,11 @@
       default = { };
       description = "Extensions force-installed by this machine's modules, by extension ID.";
     };
+    sitesKeptOnExit = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Origins whose cookies and site data survive the clear on exit. Firefox matches by host, so one entry covers every port and scheme.";
+    };
     policies = lib.mkOption {
       type = lib.types.attrs;
       readOnly = true;
@@ -40,7 +45,7 @@
       firefox.policies = import ./firefox/policies.nix {
         inherit lib;
         homeDirectory = config.users.users.${user.name}.home;
-        inherit (config.firefox) extraExtensions;
+        inherit (config.firefox) extraExtensions sitesKeptOnExit;
       };
     }
     (

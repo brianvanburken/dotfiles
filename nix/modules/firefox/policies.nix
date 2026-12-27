@@ -3,6 +3,7 @@
   lib,
   homeDirectory,
   extraExtensions,
+  sitesKeptOnExit,
 }:
 
 let
@@ -229,6 +230,7 @@ in
     OfflineApps = true;
     Sessions = true;
     SiteSettings = true;
+    Exceptions = sitesKeptOnExit;
     Locked = true;
   };
 

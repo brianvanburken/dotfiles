@@ -51,5 +51,8 @@
     };
   };
 
+  # The NAS
+  firefox.sitesKeptOnExit = [ "http://192.168.1.4" ];
+
   system.stateVersion = 7;
 }
