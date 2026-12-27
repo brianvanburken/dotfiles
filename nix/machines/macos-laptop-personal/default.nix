@@ -31,10 +31,8 @@
     ../../modules/spotify.nix
     ../../modules/ssh.nix
     ../../modules/synology-drive.nix
-    ../../modules/terminal-browser.nix
     ../../modules/tinycast.nix
     ../../modules/vimhjkl.nix
-    ../../modules/whatsapp.nix
     ../../modules/yt-dlp.nix
   ];
 

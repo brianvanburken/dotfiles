@@ -228,7 +228,6 @@ in
     Locked = true;
   };
 
-  # Same engine as terminal-browser
   SearchEngines = {
     Add = [
       {

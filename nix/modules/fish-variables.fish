@@ -36,7 +36,6 @@ set -Ux CARGO_HOME "$XDG_DATA_HOME/cargo"
 
 set -Ux GRADLE_USER_HOME "$XDG_DATA_HOME/gradle"
 
-# Linked by terminal-browser
 set -Ux AGENT_SKILLS_HOME "$XDG_CONFIG_HOME/agents/skills"
 
 # Used by both the Copilot language server and CLI
