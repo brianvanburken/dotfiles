@@ -29,6 +29,7 @@ lib.mkMerge [
         shell-integration = "fish";
         shell-integration-features = "no-cursor";
 
+        font-family = "JetBrains Mono";
         font-size = 13;
         font-thicken = true;
         font-thicken-strength = 100;
