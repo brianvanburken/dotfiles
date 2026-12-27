@@ -17,10 +17,6 @@ let
       slug = "vimium-ff";
       allowInPrivate = true;
     };
-    "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = {
-      slug = "auto-tab-discard";
-      allowInPrivate = false;
-    };
     "ATBC@EasonWong" = {
       slug = "adaptive-tab-bar-colour";
       allowInPrivate = false;
