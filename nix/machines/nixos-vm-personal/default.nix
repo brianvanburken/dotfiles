@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 {
   imports = [
     ../../system/nixos
@@ -16,6 +18,8 @@
     # Written by setup/install-nixos.sh
     ./hardware-configuration.nix
   ];
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Must match the release this machine was installed with
   system.stateVersion = "26.11";
