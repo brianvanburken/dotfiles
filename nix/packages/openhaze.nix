@@ -8,12 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "openhaze";
-  # 0.8.0 redraws its menu-bar icon in an endless loop that keeps a CPU core busy
-  version = "0.7.1";
+  version = "0.8.2";
 
   src = fetchurl {
     url = "https://github.com/jay739/openhaze/releases/download/v${version}/OpenHaze-${version}-macOS.dmg";
-    hash = "sha256-4E4KWb8XZhmNdUmJotaX9nHQ/q7tlQ+Fn7kfg7cES8s=";
+    hash = "sha256-nEvEP1gw/2SqiIEM5qnT0pZEfEM81Ml1tWdTsu8wvjM=";
   };
 
   nativeBuildInputs = [ undmg ];
