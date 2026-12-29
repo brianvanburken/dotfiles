@@ -24,16 +24,17 @@
   },
   "enabledPlugins": {
     "cc-plugin-plugin-authoring@builtin": false,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "outputStyle": "Concise",
   "spinnerTipsEnabled": false,
-  "tui": "fullscreen",
-  "theme": "auto",
-  "preferredNotifChannel": "terminal_bell",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
     }
-  }
+  },
+  "tui": "fullscreen",
+  "theme": "auto",
+  "preferredNotifChannel": "terminal_bell"
 }
